@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none';connect-src 'none'">
+<link rel="icon" href="data:,">
+<title>Decisiones de tienda · Simulador</title>
+<style>
+:root{
+ --bg:#f5f5ef;--muted:#50635e;--ink:#142e28;--green:#075948;--mint:#e3f2e9;--edge:#dce3dc;--line:1px solid var(--edge);--tan:#fff1db;--brown:#803812;--paper:#fff;--red:#a93c18;--maxw:1050px;
+ color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;font-synthesis:none;letter-spacing:-.012em}
+*{box-sizing:border-box}body{margin:0;-webkit-text-size-adjust:100%;padding:0 4% max(18px,env(safe-area-inset-bottom))}h1,h2,h3,p,ul,figure,ol,dl,dd{margin:0;padding:0}h1,h2,h3,strong,b{font-weight:710}h1,h2,h3{line-height:1.14;text-wrap:balance}h1{font-size:clamp(26px,2.7vw,34px);letter-spacing:-.041em}h2{font-size:22px;letter-spacing:-.036em}h3{font-size:17px;letter-spacing:-.019em}p{line-height:1.43}p+p{margin-top:10px}small,.sub{font-size:14px;line-height:1.44;color:var(--muted)}small{display:block}svg{display:block;max-width:100%}button,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #147ba8;outline-offset:2px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;letter-spacing:-.012em;padding:10px 14px;border:0;border-radius:13px;background:none;min-height:44px;line-height:1.23}button:active:not(:disabled){transform:scale(.99)}button:disabled{opacity:.5;cursor:default}.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:0 0 auto}.i.s{width:16px;height:16px}
+header,main,footer{max-width:var(--maxw);margin:auto}header,.run,.brand,.vlabel,#steps,#steps li,.r,.loc,.row,.group,.key,.controls,footer,.lead,.alt,.duo,.box-title,.profile,.stagebar,.total,.done,.chip{display:flex;align-items:center}header,.run,.row,.controls,footer,.duo,.box-title,.stagebar,.total{justify-content:space-between;gap:12px}header{padding:24px 0 19px;border-bottom:1px solid #d5dcd1}.brand{font-size:21px;letter-spacing:-.038em;font-weight:770;gap:11px}.brand svg{width:36px;height:36px}.light,.secondary{background:white;border:1px solid #ccd7cc;font-size:15px}#library{color:var(--ink);gap:9px}.run{padding:17px 0}.vlabel{font-size:14px;gap:9px;color:var(--muted)}.tag,.kicker,.flag{font-size:12px;text-transform:uppercase;font-weight:720;letter-spacing:.068em}.tag{background:#ffe4c4;color:#803815;border-radius:6px;padding:3px 7px}
+#steps{list-style:none;font-size:15px;gap:14px;color:#5b6e66}#steps li{gap:7px;font-weight:540}#steps li+li:before{content:"";display:block;width:22px;border-top:1px solid #aabbb2;margin-right:7px}#steps li i,.order{width:26px;height:26px;display:inline-grid;place-items:center;background:#e2e8e0;font-style:normal;border-radius:50%;font-size:14px;font-weight:650;flex:none}#steps .on{color:var(--green);font-weight:730}#steps .on i{color:white;background:var(--green)}#steps .past i{background:var(--mint);color:var(--green);border:1px solid #a0bdaa}
+.split{display:grid;grid-template-columns:1.1fr .95fr;align-items:start;gap:18px}.card{background:var(--paper);border-radius:24px;padding:27px 28px;box-shadow:0 5px 18px #122b2205;border:1px solid #dfe4db;min-width:0}.card.side{padding:25px 25px}.cards{display:grid;gap:16px;min-width:0}.loc{font-size:15px;font-weight:640;gap:9px;color:var(--muted);margin-bottom:12px}.loc .chip{font-size:13px;background:var(--ink);border:none;color:white;padding:4px 8px;border-radius:8px;font-weight:730;letter-spacing:.024em}.loc .dot{height:4px;width:4px;background:#90a399;border-radius:50%}.kicker{color:var(--muted);margin-bottom:6px}.r{gap:8px}.row{align-items:center}.space{margin-top:17px}.tight{margin-top:6px}.compact{margin-top:10px}.intro{font-size:16px;margin-top:10px;color:#405951}
+.switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;gap:3px;margin:15px 0 18px;background:#edf0e9;border-radius:15px}.switch button{padding:8px 6px;font-size:15px;min-height:44px;flex:1;line-height:1.18;border-radius:11px;color:#40554f}.switch button[aria-pressed=true]{background:var(--green);color:white;box-shadow:0 2px 5px #1632221c}
+.shelf{display:block;background:#f7f8f4;border:1px solid #e6ebe1;border-radius:18px;padding:14px 17px}.shelf .row{font-size:15px}.shelf svg.plan{width:100%;max-height:132px}.plan+.row{margin-top:10px}.shelf .micro{font-size:13px;color:var(--muted);text-align:right}.micro.to{color:var(--green);font-weight:700}.label{font-size:14px;font-weight:700}.key{gap:6px;color:var(--muted);flex-wrap:wrap;font-size:13px;padding-top:12px;justify-content:center}.key b{color:var(--ink)}.key span{display:flex;align-items:center;gap:4px}.key em,.mark{border-radius:50%;display:inline-block;width:9px;height:9px;flex:none}.key em{margin-left:6px}.micro.accent{color:#ad440c}.figcaption{color:var(--muted);font-size:14px;line-height:1.41;margin:11px 0 0}.text{padding:6px 1px;color:var(--green);font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;min-height:42px}
+.bar{display:grid;gap:8px;margin-top:18px}.primary,.secondary{width:100%;min-height:52px;font-size:16px}.primary{background:var(--green);color:white;gap:12px}.primary .i{width:19px}.secondary{color:var(--ink);font-size:15px;min-height:47px}
+.flag{color:#0b604c;display:flex;align-items:center;gap:7px;margin-bottom:9px}.flag .i{width:18px;height:18px}.side h2{font-size:26px;letter-spacing:-.035em}.pitch{font-size:16px;margin-top:9px;color:#344c42;line-height:1.45}
+.notice{display:flex;gap:10px;border-radius:15px;padding:14px 15px;font-size:15px;line-height:1.44;background:var(--mint);color:#164f42}.notice b{display:block;margin-bottom:3px}.notice.warn,.warn .order{color:var(--brown);background:var(--tan)}.notice.note{background:#f2f4ef;color:#3d544b}.notice .i{margin-top:1px}.warn-text{color:var(--brown)}.metric{margin-top:17px}.metric .row{font-size:14px;margin-bottom:6px}.line{width:100%;height:9px;display:block;background:#edf0e9;border-radius:5px;overflow:hidden;margin:0 0 12px}.line i{display:block;height:100%;border-radius:5px;background:#177b62}.line.prev i{background:#e88b43}.line.red i{background:#b85529}.details{border-top:var(--line);margin-top:14px;padding-top:9px}.details summary{padding:9px 0;font-size:15px;font-weight:650;cursor:pointer;color:var(--green);display:flex;justify-content:space-between;align-items:center;min-height:43px}.details summary:after{content:'+';font-size:22px;font-weight:500}.details[open] summary:after{content:'−'}.details summary::-webkit-details-marker{display:none}.details summary::marker{content:''}.details[open]{margin-bottom:8px}.details p{color:var(--muted);font-size:14px}.solver{padding:16px 0 0;margin-top:14px;border-top:var(--line)}.solver label{font-weight:700;font-size:15px;display:block;margin-bottom:8px}select{width:100%;padding:11px 34px 11px 12px;border:1px solid #baccc2;border-radius:12px;font-size:16px;background:white;min-height:46px;text-overflow:ellipsis}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:10px 4px;vertical-align:middle;border-bottom:var(--line)}th{font-size:12px;line-height:1.19;color:var(--muted);font-weight:640}th:not(:first-child),td:not(:first-child){text-align:right}tr:last-child td{border:0}.rank{margin:10px 0}.rank th,.rank td{padding:9px 4px}.rank .selected{background:#ebf5ee;color:var(--green);font-weight:720}.rank .out{color:#6b614f}.rank .mark{margin-right:5px}.rank .out small{font-size:12px;color:var(--red)}.rank+small{font-size:13px}
+.lead{gap:12px}.lead .product{height:86px;width:62px;padding:6px;background:#f4f6f1;border-radius:13px;flex-shrink:0}.lead h1{font-size:28px}.stack{display:flex;flex-direction:column;gap:10px}.list{margin:18px 0 0;list-style:none}.list li{display:flex;gap:12px;align-items:start;font-size:16px;padding:13px 0;border-top:var(--line)}.list small{margin-top:3px}.order{background:var(--mint);color:var(--green);font-size:14px;width:28px;height:28px}.alt{gap:11px;padding:15px 0;border-bottom:var(--line);cursor:pointer}.alt input{width:22px;height:22px;accent-color:var(--green);flex:none;margin:0}.alt span{font-size:15px}.alt:last-child{border:0}.alt small{font-size:13px}.checks{margin:12px 0}.score{font-size:32px;line-height:1.2;letter-spacing:-1px;color:var(--green);font-weight:720}.duo{align-items:stretch;margin:19px 0;gap:10px}.duo>div{background:#eff5ef;border-radius:15px;text-align:left;padding:14px;flex:1}.duo.bad>div{background:#fff0df}.duo.bad .score{color:#953816}.duo .sub{margin-top:4px}.mini-label{font-size:13px;color:#476051}.big{font-size:24px}.answer{margin:20px auto 0;max-width:660px}.facts{margin-top:14px}.facts div{display:flex;justify-content:space-between;gap:14px;border-bottom:var(--line);padding:11px 0}.facts div:last-child{border-bottom:0}.facts dt{font-weight:680}.facts dd{max-width:63%;text-align:right;color:var(--muted)}.summary{font-size:15px}.summary dd{max-width:60%}
+footer{color:var(--muted);font-size:13px;margin-top:19px;justify-content:center;gap:12px}footer .text{font-weight:560;font-size:14px}
+dialog{border:none;border-radius:24px;width:min(550px,calc(100% - 28px));background:white;max-height:90vh;max-height:90dvh;color:var(--ink);padding:0;box-shadow:0 14px 70px #142f2940;overscroll-behavior:contain}dialog::backdrop{background:#0d2d277f;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}.box-title{background:white;position:sticky;top:0;padding:20px 24px 10px;z-index:2}.box-title button{border-radius:50%;width:44px;height:44px;background:#eff2ed;padding:5px;flex:none}.box-title h2{font-size:23px}.inside{padding:2px 24px 24px}.inside .facts{font-size:15px}.inside p{font-size:15px;color:var(--muted)}.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:17px 0}.profiles button{flex-direction:column;gap:5px;min-height:82px;font-size:14px;border:var(--line);padding:8px;background:#fff}.profiles button[aria-pressed=true]{border-color:var(--green);background:#eaf5ef;color:var(--green)}.profiles .i{width:34px;height:34px;stroke-width:1.45}.profile{align-items:start;gap:12px}.profile h3{font-size:19px;margin-top:6px}.profile+p{margin-top:6px}.item{display:flex;align-items:start;gap:10px;margin:15px 0}.item p{margin-top:2px}.item .i{margin-top:2px;color:var(--green)}.notefoot{margin:16px 0 0;color:#58675f;font-size:13px}.error{background:#fce9db}.no-move{color:var(--brown)}
+@media (hover:hover){.primary:hover{background:#064639}.secondary:hover,.light:hover,.switch button:hover:not([aria-pressed=true]),.profiles button:hover:not([aria-pressed=true]){background:#f0f4ec}.text:hover,.details summary:hover{color:#a54613}}
+@media(max-width:1000px){body{padding-inline:23px}.split{gap:14px;grid-template-columns:1.02fr 1fr}.card,.card.side{padding:20px}.switch button{font-size:14px}.shelf{padding:12px}.side h2{font-size:23px}.key{font-size:12px}.score{font-size:26px}}
+@media(max-width:780px){body{padding-inline:14px}header,main,footer{max-width:510px}.split{grid-template-columns:1fr;gap:12px}.card,.card.side{padding:18px;border-radius:20px}header{padding:12px 0;gap:6px}.brand{font-size:18px;gap:7px}.brand svg{width:30px;height:30px}#library{font-size:14px;padding:8px 10px;gap:5px}.run{padding:12px 2px;gap:6px}.vlabel{gap:4px}.vlabel span:last-child{display:none}.tag{font-size:10px;padding:3px 6px}#steps{font-size:13px;gap:6px}#steps li{gap:4px}#steps li+li:before{width:10px;margin-right:2px}#steps li i{height:22px;width:22px;font-size:12px}.loc{font-size:14px;gap:7px;margin-bottom:10px}.loc .chip{font-size:12px}.switch{margin:13px 0 14px}.switch button{font-size:14px}.shelf{padding:12px}.shelf svg.plan{max-height:113px}.shelf .row{font-size:14px}.key{font-size:13px;gap:5px}.figcaption{font-size:14px;margin-top:9px}.notice{padding:12px}.lead h1,.side h2{font-size:23px}.intro,.pitch{font-size:15px}.score{font-size:25px}.duo>div{padding:11px}.bar{margin-top:14px}.box-title{padding:15px 17px 9px}.inside{padding:2px 17px 18px}.text{font-size:14px}.inside .facts{font-size:14px}.profiles button{font-size:13px}.answer{margin-top:0}footer{align-items:center;flex-direction:column;gap:2px;text-align:center;margin-top:14px;padding:0 6px}footer .text{font-size:13px}.rank td,.rank th{padding-inline:3px}}
+@media(max-width:374px){body{padding-inline:10px}.brand{font-size:16px;gap:5px}.brand svg{width:25px;height:25px}#library{font-size:13px;padding-inline:9px}#library .i{display:none}.run{padding:10px 1px}#steps{font-size:12px;gap:4px}#steps li+li:before{width:5px;margin-right:0}.card,.card.side{padding:15px}.switch button{font-size:13px;padding-inline:3px}.shelf{padding:10px}.shelf .micro,.key{font-size:12px}.duo>div{padding:9px}.score{font-size:22px}.lead .product{width:48px;height:77px}.rank .mark{display:none}.rank td,.inside table td{font-size:13px}.rank th{font-size:11px}.profiles button{padding:5px 3px;font-size:12px}.box-title h2{font-size:21px}}
+@media print{body{background:white;padding:0}header,footer,.run,.bar,.text,.solver,.switch{display:none}.answer{max-width:100%}.card{box-shadow:none}.split{grid-template-columns:1fr 1fr}.card{break-inside:avoid}dialog{display:none!important}}
+
+.solver select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#345a50 50%),linear-gradient(135deg,#345a50 50%,transparent 50%);background-position:calc(100% - 19px) 51%,calc(100% - 13px) 51%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;line-height:1.28}
+@media(max-width:780px){.shelf svg.plan{max-height:105px}.side .metric{margin-top:14px}.side .solver{padding-top:12px}.side .details{padding-top:4px}.pitch{font-size:15px}.switch button{padding:7px 4px}.shelf .row+.plan{margin-top:3px}.shelf .plan+.row{margin-top:5px}}
+@media(max-width:360px){.run,.loc{letter-spacing:-.015em}.shelf .row{gap:5px}.shelf .micro{font-size:11.5px}.shelf .row b{font-size:13px}.key{font-size:11.5px;gap:4px}.key em{margin-left:2px}.switch button{font-size:13px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#143e34"/><path d="M8 18h24M8 30h24" stroke="#f9fdf8" stroke-width="2.8" stroke-linecap="round"/><rect x="10" y="8" width="7" height="8" fill="#ff8849" rx="1.6"/><rect x="19" y="10" width="11" height="6" fill="#e3f1c4" rx="1.6"/><rect x="10" y="21" width="12" height="7" fill="#e3f1c4" rx="1.6"/><rect x="24" y="21" width="6" height="7" fill="#ff8849" rx="1.6"/></svg>Decisiones de tienda</div>
+ <button data-cmd="fixtures" class="light" id="library">Ver muebles</button>
+</header>
+<main>
+<div class="run"><div class="vlabel"><span class="tag">Demo</span><span>Datos ficticios</span></div><ol id="steps"></ol></div>
+<div id="board"></div>
+</main>
+<footer><span>Simulación por reglas. No envía órdenes. La prueba se borra al recargar.</span><button class="text" data-cmd="restart">Reiniciar</button></footer>
+<dialog id="popup" aria-labelledby="dtitle"></dialog>
+<script>
+'use strict';
+function box(x,y,w,h,fill,r=0,extra=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" rx="'+r+'" '+extra+'/>'}
+function txt(x,y,s,size=13,color='#383832',weight=600,extra=''){return '<text text-anchor="middle" x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="'+weight+'" '+extra+'>'+s+'</text>'}
+function packageArt(p,key,x,y,w,h){
+const color=p.color,other=p.other;let shape='',mark='',z=0;
+if(p.shape==='bottle'||p.shape==='pump'){
+ const pump=p.shape==='pump',neck=pump?11:5,strap=pump?14:24;
+ shape='<path d="M31 '+neck+'H69V'+(strap-4)+'Q69 '+strap+' 78 '+(strap+1)+'Q97 '+(strap+4)+' 97 '+(strap+14)+'V95Q97 100 88 100H12Q3 100 3 95V'+(strap+14)+'Q3 '+(strap+4)+' 22 '+(strap+1)+'Q31 '+strap+' 31 '+(strap-4)+'Z" fill="'+other+'" stroke="#36200b30"/>';
+ if(pump)shape+=box(41,2,18,10,color,2)+box(28,0,65,4,color,1.8)+box(30,8,40,6,color,1);
+ else shape+=box(27,0,46,7,color,2)+box(27,8,46,1.8,color,1);
+ shape+=box(3,43,94,37,color,2)+box(8,85,84,1,'#55330d20')+box(8,88,84,1,'#55330d20')+box(8,91,84,1,'#55330d20');
+ mark='<path d="M5 69Q27 63 50 69T95 65V76H5Z" fill="'+other+'" opacity=".8"/>';z=58;
+}else if(p.shape==='box'){
+ shape=box(1,3,98,96,color,1.5)+'<path d="M1 5L15 0H87L99 5Z" fill="'+other+'"/>'+box(9,0,82,1.8,'#fff4e4',.5)+box(79,5,20,94,'#61280c21')+'<path d="M1 61Q20 83 80 56L99 61V99H1Z" fill="'+other+'"/>';
+ mark='<circle cx="43" cy="63" r="25" fill="#fff0aa"/><circle cx="43" cy="63" r="21" fill="'+color+'"/><path d="M43 44v38M24 63h38M30 50l26 26M56 50L30 76" stroke="#fff6cc" stroke-width="2.2"/><path d="M45 42Q49 25 71 32Q65 42 45 42" fill="#31704d"/>';z=24;
+}else if(p.shape==='can'){
+ shape=box(4,2,92,96,color,8)+box(9,0,82,4,'#a9a9a0',1.7)+box(10,.5,80,1,'#f4f1dc')+box(9,96,82,4,'#b6b5ae',1.5)+'<path d="M4 59L96 31V53L4 83Z" fill="'+other+'"/><path d="M4 87L96 56" stroke="#fff8cc" stroke-width="1.4"/>';
+ mark='<circle cx="52" cy="63" r="15" fill="#feeed2"/><circle cx="52" cy="63" r="10" fill="'+color+'"/>';z=28;
+}else{
+ shape='<path d="M1 1H99L92 13Q101 49 93 86L99 99H1L7 86Q0 50 8 13Z" fill="'+color+'"/>'+box(3,3,94,4,'#0001')+box(3,92,94,5,'#0002')+'<path d="M5 62Q40 50 95 38L94 73Q60 90 6 81Z" fill="'+other+'"/>';
+ mark='<ellipse cx="43" cy="61" rx="25" ry="15" fill="#fff9c9" transform="rotate(-24 43 61)"/><ellipse cx="57" cy="70" rx="22" ry="13" fill="#e6ae5d" transform="rotate(20 57 70)"/>';z=32;
+}
+const a=100*w/h;
+return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+shape+'<g transform="translate(0 60) scale(1 '+w/h+') translate(0 -60)">'+mark+'</g><g transform="translate(0 '+z+') scale(1 '+w/h+')">'+txt(p.shape==='box'?41:50,0,p.label,p.label.length>=5?15:19,'#ffffff',850)+'</g>'+box(5,p.shape==='bottle'?35:6,90,p.shape==='bottle'?63:90,'url(#shine'+key+')',3)+'</svg>'
+}
+function gloss(key){return '<defs><linearGradient id="shine'+key+'"><stop offset="0%" stop-color="#0b1519" stop-opacity=".13"/><stop offset="15%" stop-color="#fff" stop-opacity=".28"/><stop offset="40%" stop-color="#fff" stop-opacity=".03"/><stop offset="72%" stop-color="#111" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".21"/></linearGradient></defs>'}
+
+const $=id=>document.getElementById(id),popup=$('popup');
+const icons={
+ book:'<path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zm9 2v15"/>',
+ ok:'<path d="m4 12 5 5L20 6"/>',right:'<path d="M3 12h18m-7-7 7 7-7 7"/>',left:'<path d="M21 12H3m7-7-7 7 7 7"/>',
+ close:'<path d="m6 6 12 12m-12 0 12-12"/>',info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 16v-5m0-3v-.4"/>',
+ hold:'<path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ plan:'<path d="M3 10h18M3 20h18M5 8V3h6v5M8 18v-5h9v5M15 8V5h4v3"/>',
+ camera:'<path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/>',
+ scan:'<path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M7 8v8m3-8v8m3-8v8m4-8v8"/>',
+ flag:'<path d="m12 3 10 18H2Zm0 6v5m0 3v.2"/>',
+ history:'<path d="M4 11a8 8 0 1 1 3 7M2 6l2 5 5-2m3-2v5l4 2"/>',
+ print:'<path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6zm12-2h1"/>',
+ cold:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 7h14M7 12h10m-10 6h10M9 9v3m3-3v3m3-3v3M9 15v3m3-3v3"/>',
+ shelf:'<path d="M3 2v20M21 2v20M3 8h18M3 14h18M3 20h18M6 5v3M9 5v3m5-3v3m4-3v3M7 11v3m4-3v3m6-3v3M6 17v3m4-3v3m4-3v3m4-3v3"/>',
+ end:'<path d="M6 7V3h12v4M5 9h14l2 12H3zM5 15h14M9 11v4m3-4v4m3-4v4M10 18v3m4-3v3"/>',
+ cash:'<rect x="4" y="3" width="10" height="7" rx="1"/><path d="M9 10v4M3 14h18v7H3zm14-5h3v5M6 17h5"/>',
+ hook:'<path d="M3 3h18v18H3zM8 6v4a2 2 0 1 0 4 0m3-4v4a2 2 0 1 0 4 0M6 15h12v3H6z"/>',
+ ice:'<path d="m3 9 3-5h12l3 5v11H3zM3 9h18M12 4v5m0 2v7m-3-5 6 3m-6 0 6-3"/>'}
+const icon=(k,s='')=>`<svg class="i ${s}" viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg>`;
+const btn=(cmd,label,c='',extra='')=>`<button data-cmd="${cmd}" class="${c}" ${extra}>${label}</button>`
+const notice=(txt,k='info',cls='')=>`<div class="notice ${cls}">${icon(k)}<div>${txt}</div></div>`
+const facts=rows=>`<dl class="facts">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`
+const detail=(title,body)=>`<details class="details"><summary>${title}</summary>${body}</details>`
+const list=rows=>`<ol class="list">${rows.map(([t,s],j)=>`<li><span class="order">${j+1}</span><div><b>${t}</b><small>${s}</small></div></li>`).join('')}</ol>`
+const pick=(id,label,options,v)=>`<div class="solver"><label for="${id}">${label}</label><select id="${id}">${options.map((s,i)=>`<option value="${i}" ${i===v?'selected':''}>${s}</option>`).join('')}</select></div>`
+const signed=n=>n===0?'0':n>0?'+'+n:'−'+Math.abs(n)
+const dollars=n=>'USD '+n.toFixed(2).replace('.',',')
+const profiles=[
+ ['cold','Nevera','Compras pequeñas de bebidas frías','Repartir frentes de las presentaciones individuales y reservar agua. Cambiar la altura solo si el equipo admite el ajuste y se validan los dos niveles.','Temperatura, salidas de aire, cierre de puerta, carga y acuerdo con la marca.','Tickets con 1 a 3 bebidas. Vigilar margen y disponibilidad del agua.'],
+ ['shelf','Góndola','Variedad y básicos disponibles','Agrupar por uso y presentación. Destinar más frentes a básicos con faltantes y probar una variedad en el tramo libre.','Verificar si los niveles se pueden mover, peso por bandeja, fondo y acceso. Mantener la oferta mínima por rango de precio.','Horas sin básicos y margen de categoría por metro lineal.'],
+ ['end','Cabecera','Venta adicional de temporada','Destacar una promoción o una combinación de productos. Definir la fecha de salida y el plano al que se volverá.','Periodo contratado, lote, carteles, precio, inventario suficiente y paso libre.','Margen adicional de toda la categoría, descontando montaje y descuentos.'],
+ ['cash','Caja','Añadir un complemento a la compra','Probar formatos pequeños de precio visible que puedan comprarse junto con el producto principal.','Dejar libre el cobro, el lector y la visibilidad. Confirmar qué categorías están permitidas.','Proporción de tickets que suman el complemento y margen por ticket.'],
+ ['hook','Ganchos','Mostrar variantes sin ocultarlas','Asignar un gancho por variante compatible. Agrupar por uso o tamaño y señalar el precio al frente.','Tipo de perforación, separación, longitud útil, espesor del empaque y carga admitida por gancho.','Ventas por gancho, faltantes y margen del conjunto.'],
+ ['ice','Congelador','Disponibilidad con poca merma','Repartir divisiones por familias y rotación. Sacar primero el lote apto que vence antes.','Compatibilidad de frío, línea de carga, ventilación, cestas disponibles y acceso de reposición.','Margen de categoría tras merma y días con faltantes.']
+]
+const products=[
+ {id:'water',name:'Agua',label:'AQUA',color:'#2582af',other:'#cbeaf0',shape:'bottle'},
+ {id:'tea',name:'Té',label:'TÉ',color:'#6e431e',other:'#d69242',shape:'bottle'},
+ {id:'orange',name:'Naranja',label:'NAR',color:'#ef6815',other:'#ffc15d',shape:'box',small:18,units:84,cents:60},
+ {id:'lime',name:'Cítrico sin azúcar',label:'CERO',color:'#137956',other:'#b4df5c',shape:'box',small:36,units:63,cents:50},
+ {id:'cola',name:'Cola clásica',label:'COLA',color:'#98223e',other:'#e98287',shape:'bottle',small:14,units:98,cents:40},
+ {id:'tall',name:'Tónica XL',label:'XL',color:'#544699',other:'#c0b4f8',shape:'bottle',small:45,units:105,cents:54,h:30,kg:.7}
+].map(p=>({w:8,d:8,h:22,kg:.50,free:8,...p,margin:(p.cents||0)*(p.units||0)/100}))
+const [water,tea,orange,lime,cola,tall]=products,options=products.slice(2)
+const goals=[
+ {name:'Más tickets',var:'small',unit:'tickets',rule:'tickets con 1 a 3 unidades de esa referencia',measure:'Tickets con 1 a 3 bebidas'},
+ {name:'Más unidades',var:'units',unit:'unidades',rule:'unidades vendidas',measure:'Unidades de bebidas'},
+ {name:'Más margen',var:'margin',unit:'USD',rule:'margen bruto total',measure:'Margen bruto de bebidas'}
+]
+const cases=[
+ 'Nivel actual · 26 cm de alto',
+ 'Ajuste validado · 32 cm de alto',
+ 'Cítrico sin stock libre',
+ 'Dos frentes con contrato vigente',
+ 'Sin medidas verificadas',
+ 'Semana con agotados',
+ 'Reserva fría sin espacio'
+]
+const blank=()=>({page:0,goal:0,variant:0,checked:[false,false,false],trial:0,fixture:0,alert:'',record:null})
+let state=blank()
+const journal=new Map()
+const evidenceKey=(g,v)=>'F01-N2-'+g+'-'+v
+function lastLearning(g=state.goal,v=state.variant){return journal.get('F01-pendiente')||journal.get(evidenceKey(g,v))}
+function learning(d){
+ const prior=lastLearning()
+ if(!prior)return ''
+ const note=prior.mode==='hold'?'Hay un problema pendiente. El encargado debe comprobar el montaje antes de reabrirlo.':prior.mode==='revert'?'La prueba de '+prior.name+' desplazó ventas y no cubrió el costo. Mantén el plano y espera nueva evidencia antes de volver a probar ese producto.':prior.mode==='repeat'?'La prueba de '+prior.name+' dejó una señal favorable. Repite solo en esta nevera antes de extender a otra tienda.':'Hubo una promoción en el piloto. Repite en días comparables sin cambiar la regla de surtido.'
+ return notice('<b>En la revisión anterior</b>'+note,'history','space '+(prior.mode==='repeat'?'':'warn'))
+}
+const choice=()=>goals[state.goal],metric=(p,g=choice())=>g.var==='margin'?dollars(p.margin):String(p[g.var])
+function decide(goal=state.goal,variant=state.variant){
+ const g=goals[goal],width=80,depth=32,height=variant===4?null:variant===1?32:26,maxKg=24,block=16,freeReserve=variant===6?0:8;
+ const protect=4+2+2;
+ const prior=lastLearning(goal,variant);const stop=prior?.mode==='hold'||prior?.mode==='revert';
+ const blocked=stop?(prior.mode==='hold'?'El montaje de F01 está en revisión. Cambiar de objetivo no resuelve la incidencia.':'La última prueba no mejoró la categoría. No se repite automáticamente.') :({
+ 3:'Los dos frentes de Naranja están comprometidos. Espera al vencimiento del acuerdo y vuelve a revisar.',
+ 4:'Mide el alto, el fondo y el ancho útil del nivel. Comprueba también los envases antes de calcular el espacio.',
+ 5:'Faltó producto durante la medición. Revisa la disponibilidad y reúne días comparables antes de quitar espacio.',
+ 6:'No hay destino confirmado para las ocho unidades de Naranja. Libera una reserva fría compatible antes de moverlas.'
+ })[variant]||'';
+ const rows=options.map(p=>{
+ const n=Math.floor(block/p.w)*Math.floor(depth/p.d),load=protect*4*.5+n*p.kg,available=variant===2&&p===lime?0:p.free;
+ const reason=prior?.mode==='revert'&&p.id===prior.id?'Prueba sin mejora':height===null?'Falta medir':p.h>height?`Mide ${p.h} cm de alto`:block%p.w||p.w>block||p.d>depth||width-protect*8<block?'No cabe':load>maxKg?'Excede la carga':p!==orange&&available<n?'Sin stock libre':variant===3&&p!==orange?'Contrato vigente':p!==orange&&freeReserve<8?'Sin destino':variant===5?'Muestra incompleta':'';
+ return {p,n,load,available,reason,value:p[g.var]}
+ }).sort((a,b)=>b.value-a.value||(a.p===orange?-1:1))
+ const best=blocked?null:rows.find(r=>!r.reason);
+ const change=!!best&&best.p!==orange&&best.value>orange[g.var];
+ const item=change?best.p:orange;
+ return {rows,change,item,best,height,g,blocked,variant,qty:change?best.n:0,load:change?best.load:20}
+}
+function art(p,k){
+ const w=28,h=w*p.h/p.w;
+ return `<svg aria-hidden="true" viewBox="0 0 62 118" class="product">${gloss(k)}${packageArt(p,k,(62-w)/2,(118-h)/2,w,h)}</svg>`
+}
+function plan(p,key,changed,h){
+ const facings=[water,water,water,water,tea,tea,orange,orange,p,p],height=h||26;
+ const b=height===32?108:96;
+ let f=`<svg viewBox="0 0 380 ${b+26}" class="plan" role="img" aria-label="Cuatro frentes de agua, dos de té, ${p===orange?'cuatro de Naranja':'dos de Naranja y dos de '+p.name}">${gloss(key)}<defs><linearGradient id="back${key}" x2="0" y2="1"><stop stop-color="#d6e2df"/><stop offset=".82" stop-color="#f7f9f6"/></linearGradient></defs>`
+ f+=box(3,4,374,b+14,'#8d9d99',5)+box(7,8,366,b+5,'#bac9c4',3)+box(10,9,360,b-5,'url(#back'+key+')',2)
+ f+=box(11,11,358,2,'#fafdfc')+box(10,b+3,360,11,'#d9dfdc')+box(10,b+2,360,4,'#fefefe')
+ const edge=changed?'#0d7459':'#bc5119'
+ f+=box(298,10,72,b-7,changed?'#dfefda':'#ffefd8',3)
+ for(const [i,q] of facings.entries()){
+ const itemHeight=(b-12)*(q.h/height),y=b+2-itemHeight;
+ f+=packageArt(q,key,11+i*36,y,34,itemHeight)
+ if([0,4,6,8].includes(i))f+=box(12+i*36,b+6,26,7,'white',1)+box(15+i*36,b+8,18,1.8,'#929d96')
+ }
+ f+=box(298,10,72,b-5,'none',3,'stroke="'+edge+'" stroke-width="2.4"')+box(298,b+4,72,10,edge,1)
+ f+=`<path d="M329 ${b+12}l5 -6 5 6Z" fill="white"/>`
+ return f+'</svg>'
+}
+function shelf(d,only=false){
+ const next=d.item,after=only||!d.change?'Plano vigente':'Propuesta'
+ return `<figure class="shelf">${!only&&d.change?`<div class="row"><b>Hoy</b><span class="micro">4 frentes de Naranja</span></div>${plan(orange,'before',false,d.height)}`:''}<div class="row"><b>${only?'Montaje':after}</b><span class="micro ${d.change?'to':''}">${d.change?'2 de Naranja + 2 de '+(next===lime?'Cítrico':next.name):'Conservar las posiciones'}</span></div>${plan(next,'after',d.change,d.height)}
+ <figcaption class="key">${[[water,4],[tea,2],[orange,d.change?2:4],...(d.change?[[next,2]]:[])].map(([p,v])=>`<span><em style="background:${p.color}"></em><b>${v}</b> ${p===lime?'Cítrico':p===cola?'Cola':p.name}</span>`).join('')}</figcaption></figure>`
+}
+const locator=()=>`<div class="loc"><span class="chip">F01</span>Nevera de bebidas<span class="dot"></span>Nivel 2</div>`
+function tabs(cmd,labels,id){
+ return `<div class="switch" role="group" aria-label="${cmd==='goal'?'Objetivo del nivel':'Resultado de la prueba'}">${labels.map((s,i)=>btn(cmd,s,'',`data-n="${i}" aria-pressed="${i===id}"`)).join('')}</div>`
+}
+
+function ranking(d){
+ return `<table class="rank" aria-label="Candidatos del nivel"><thead><tr><th>Producto</th><th>Tickets<br>de 1 a 3</th><th>Unidades</th><th>Margen<br>en USD</th></tr></thead>
+ <tbody>${d.rows.map(r=>`<tr class="${r.reason?'out':r===d.best?'selected':''}"><td><span class="mark" style="background:${r.p.color}"></span>${r.p.name}${r.reason?`<small>${r.reason}</small>`:''}</td><td>${r.p.small}</td><td>${r.p.units}</td><td>${r.p.margin.toFixed(2).replace('.',',')}</td></tr>`).join('')}</tbody></table>
+ <small>Muestra ficticia de 7 días con dos frentes por producto en tiendas similares. Se cuentan los tickets con 1 a 3 unidades de cada referencia. El margen bruto es el total por referencia.</small>`
+}
+function logic(d){
+ const {best,change,g,item,blocked}=d;
+ if(blocked)return `<div class="flag warn-text">${icon('hold')}Cambio detenido</div><h2>Conserva el plano vigente</h2><p class="pitch">${blocked}</p>`
+ let title=change?(lastLearning()?'Vuelve a probar ':'Prueba ')+item.name:'Mantén Naranja';
+ const n=metric(item,g),basis=change?orange:d.rows.find(r=>r.p!==orange&&!r.reason)?.p
+ 
+ const nums=`<div class="metric">${[item,basis].filter(Boolean).map((p,i)=>`<div class="row"><span>${p.name}</span><b>${metric(p,g)}${g.var==='margin'?'':' '+g.unit}</b></div><span class="line ${i?'prev':''}"><i style="width:${100*p[g.var]/item[g.var]}%"></i></span>`).join('')}</div>`
+ let why=change?`En la muestra logró ${n} de margen bruto frente a ${metric(orange,g)} de Naranja. Probemos los dos frentes de la derecha.`:`Entre los productos que caben y tienen stock, Naranja lidera en ${g.var==='small'?'tickets de 1 a 3 unidades':g.rule}. No hace falta moverlo.`
+ if(change&&g.var==='small')why=`Aparece en ${n} tickets con 1 a 3 unidades de esa referencia. Naranja aparece en ${orange.small}. Solo cambian los dos frentes de la derecha.`
+ if(change&&g.var==='units')why=`Con el mismo espacio vendió ${n} unidades, frente a ${orange.units} de Naranja. Probemos solo los dos frentes de la derecha.`
+ const excluded=d.rows.filter(r=>r.reason)
+ const guard=d.variant===1?'La altura útil se ajustó a 32 cm. Se validaron la bandeja, el nivel vecino y la carga.':excluded.length?excluded.map(r=>r.p===tall?`Tónica XL lidera en ${g.var==='small'?'tickets de 1 a 3':g.var==='units'?'unidades':'margen'}, pero mide 30 cm. El nivel admite ${d.height} cm.`:r.p===lime?'Cítrico no tiene existencias libres.':r.p.name+' · '+r.reason+'.').join(' '):''
+ return `<div class="flag">${icon(change?'target':'ok')}${change?'Propuesta comercial':'Sin cambio'}</div><h2>${title}</h2><p class="pitch">${why}</p>${nums}${guard?notice(guard,'info','note space'):''}`
+}
+function home(d){
+ let first=d.height===null?'Falta confirmar las medidas. Conserva el montaje actual.':'Se conservan 4 frentes de agua, 2 de té y al menos 2 de Naranja.'
+ if(d.variant===3)first='Los 4 frentes de Naranja están cubiertos por un acuerdo vigente.'
+ const steps=d.change?btn('approve',(lastLearning()?'Aprobar nueva prueba':'Aprobar prueba de 7 días')+icon('right'),'primary'):btn('base',lastLearning()?'Reiniciar sin historial':'Volver al ejemplo inicial','secondary')
+ return `<div class="split"><section class="card">
+ ${locator()}<h1 tabindex="-1">¿Qué debe lograr este nivel?</h1>
+ ${tabs('goal',goals.map(g=>g.name),state.goal)}
+ ${shelf(d)}<p class="figcaption">${first}</p>
+ <div class="row">${btn('profile',icon('plan')+'Ficha del nivel','text')}${btn('context','Datos y reglas'+icon('right','s'),'text')}</div>
+ </section>
+ <section class="card side" id="decision">
+ <div aria-live="polite" id="reason">${logic(d)}${learning(d)}</div>
+ ${pick('case','Simula una condición distinta',cases,state.variant)}
+ ${detail('Ver los cuatro candidatos',ranking(d))}
+ <div class="bar">${steps}${d.change?'<small>Simula la aprobación del responsable de categoría.</small>':''}</div>
+ </section></div>`
+}
+function mount(d){
+ const p=d.item;
+ const checks=[
+ ['Verifiqué el producto y su ubicación',p.name+' · F01 · N2 · P04.'],
+ ['Confirmé las dos cantidades','8 de Naranja a la reserva y 8 del producto nuevo al nivel.'],
+ ['Revisé el precio y la foto final','La foto se simula. No se usa la cámara.']
+ ]
+ return `<div class="split"><section class="card">${locator()}
+ <div class="lead">${art(p,'art')}<div><div class="kicker">Tarea para el equipo</div><h1 tabindex="-1">Coloca 8 de ${p.name}</h1></div></div>
+ <div class="space">${shelf(d,true)}</div>
+ <p class="figcaption"><b>Segundo nivel desde abajo.</b> Últimos dos frentes a la derecha, mirando el mueble.</p>
+ ${list([
+ ['Retira 8 de Naranja','Llévalas a la reserva fría R01. Deja los otros dos frentes de Naranja en su lugar.'],
+ ['Coloca la nueva etiqueta','Comprueba código y precio debajo del primer frente nuevo.'],
+ ['Trae 8 de '+p.name+' de R02','Coloca 2 al frente y 4 de fondo, incluida la fila visible. Deja delante las unidades aptas que vencen antes.']
+ ])}</section>
+ <section class="card side">
+ <div class="flag">${icon('scan')}Control simulado</div><h2>Verifica el montaje</h2><p class="pitch">La medición comienza al verificar lo que quedó en la nevera.</p>
+ <div class="checks">${checks.map(([t,s],i)=>`<label class="alt"><input type="checkbox" id="ok${i}" data-check="${i}" ${state.checked[i]?'checked':''}><span><b>${t}</b><small>${s}</small></span></label>`).join('')}</div>
+ <div class="bar">${btn('measure','Simular los 7 días'+icon('right'),'primary',state.checked.every(Boolean)?'':'disabled')}${btn('issue',icon('flag')+'Algo no coincide','secondary')}${btn('home','Volver a la propuesta','text')}</div>
+ </section></div>`
+}
+function review(goal=state.goal,trial=state.trial){
+ const goalIndex=goal,small=[100,118,100,106],units=[400,472,400,420],margin=[200,232,200,210],cost=6;
+ const distorted=trial===2,loss=trial===1;
+ if(loss){margin[1]=206;small[1]=106;units[1]=420}
+ const vals=[small,units,margin][goalIndex];
+ const diff=arr=>(arr[1]-arr[0])-(arr[3]-arr[2]);
+ const a=diff(vals),b=diff(margin),net=b-cost;
+ const verdict=distorted?'invalid':net>0&&a>0?'repeat':'revert';
+ return {distorted,loss,goalIndex,vals,margin,cost,a,b,net,verdict}
+}
+const testing=[
+ ['Repetir antes de extender','La categoría mejoró frente a la tienda de referencia. Repite en otro periodo comparable antes de dar más espacio o cambiar otras tiendas.'],
+ ['Volver al plano anterior','El nuevo producto captó ventas de otros sabores. La categoría no cubrió el costo del cambio.'],
+ ['No usar estos días para decidir','La tienda piloto tuvo una promoción que la otra tienda no tuvo. Restaura el plano anterior y repite con condiciones comparables.']
+]
+function outcome(d){
+ const r=review(),g=choice(),desc=testing[r.verdict==='repeat'?0:r.verdict==='revert'?1:2];
+ const units=g.var==='small'?'tickets':g.var==='units'?'unidades':'USD';
+ const def=g.var==='small'?'Se cuenta cada ticket con 1 a 3 unidades de bebidas en total, incluso si combina sabores.':'El indicador reúne todas las bebidas vendidas en la tienda.';
+ let figures=r.distorted?notice('La diferencia se puede calcular, pero la promoción impide separar su efecto del cambio de producto.','flag','warn space'):`<div class="duo ${r.loss?'bad':''}"><div><div class="score">${signed(r.a)} ${units}</div><div class="sub">${g.measure} frente a la referencia</div></div><div><div class="score">${signed(r.net)} USD</div><div class="sub">Margen tras el costo del cambio</div></div></div>`
+ const compare=(title,z)=>`<h3 class="space">${title}</h3><table aria-label="${title}"><thead><tr><th>Tienda</th><th>Antes</th><th>Después</th><th>Cambio</th></tr></thead><tbody>${['Piloto','Referencia'].map((name,i)=>`<tr><td>${name}</td><td>${z[2*i]}</td><td>${z[1+2*i]}</td><td><b>${signed(z[1+2*i]-z[2*i])}</b></td></tr>`).join('')}</tbody></table>`
+ return `<div class="split"><section class="card">${locator()}<h1 tabindex="-1">¿Mejoró la categoría?</h1>
+ <p class="intro">Dos periodos de 7 días. Compara la tienda piloto con otra similar que mantuvo el plano.</p>
+ ${tabs('trial',['Mejoró','Desplazó ventas','Hubo promoción'],state.trial)}
+ ${figures}
+ <div class="space">${notice(`<b>${desc[0]}</b>${desc[1]}`,r.verdict==='repeat'?'ok':'history',r.verdict==='repeat'?'':'warn')}</div>
+ <div class="bar">${btn('finish','Ver decisión y aprendizaje'+icon('right'),'primary')}${btn('home','Volver a la propuesta','text')}</div>
+ </section>
+ <section class="card side"><div class="flag">${icon('target')}Resultados ficticios</div><h2>Todas las bebidas</h2>
+ <p class="pitch">${def}</p>
+ ${g.var!=='margin'?compare(g.measure,r.vals):''}${compare('Margen bruto de bebidas en USD',r.margin)}
+ ${r.distorted?'<p class="sub space">No se atribuye un efecto al cambio de producto.</p>':`<p class="sub space">La diferencia de margen es ${signed(r.b)} USD. Descontamos ${r.cost} USD de montaje y quedan ${signed(r.net)} USD.</p>`}
+ ${detail('Condiciones para comparar',`<p>La simulación supone niveles iniciales similares, los mismos días de la semana, disponibilidad de agua, precios y horarios comparables, sin otros cambios salvo el escenario señalado. Se resta al cambio del piloto el observado en la referencia.</p><p>Es una señal para decidir la próxima prueba. Una sola semana no demuestra causalidad. Antes de ampliar, revisa también mermas, carga de trabajo y faltantes.</p>`)}
+ </section></div>`
+}
+function recordPage(d){
+ const rec=state.record,exception=!!rec.alert
+ const reversal='<b>Al cerrar la prueba</b>Cuenta lo que queda de '+d.item.name+' y devuelve ese saldo a R02. Recupera los dos frentes de Naranja con hasta 8 unidades libres de R01. Verifica cantidades, temperatura y precio.'
+ return `<section class="card answer"><div class="flag">${icon('history')}Registro de prueba · F01</div><h1 tabindex="-1">${rec.title}</h1>
+ <p class="pitch">${rec.reason}</p>
+ <div class="summary">${facts([['Objetivo',d.g.measure],['Cambio propuesto','2 frentes de Naranja por '+d.item.name],['Condición',cases[d.variant]],['Montaje',exception?'Pendiente de comprobar':'Confirmado en la simulación'],['Resultado',rec.result],['Siguiente paso',rec.next]])}</div>
+ <div class="space">${notice(exception?'Detén el montaje y revisa qué unidades se movieron antes de continuar. Conserva la última distribución validada.':reversal,exception?'flag':'plan',exception?'warn':'note')}</div>
+ <p class="notefoot">La prueba era temporal. El plano anterior sigue como referencia hasta que se autorice otro. La memoria de esta demo se pierde al recargar.</p>
+ <div class="bar">${btn('again','Ver la siguiente revisión'+icon('right'),'primary')}${btn('print','Imprimir registro'+icon('print'),'secondary')}</div></section>`
+}
+function saveResult(d,alert=''){
+ const r=review(),valid=r.verdict!=='invalid';
+ const [title,reason]=testing[r.verdict==='repeat'?0:r.verdict==='revert'?1:2];
+ state.record=alert?{alert,title:'Revisar antes de continuar',reason:alert,result:'Sin evaluación',next:'Pedir al encargado que confirme el dato y corrija la ficha.'}:{title,reason,result:valid?signed(r.a)+(d.g.var==='small'?' tickets':d.g.var==='units'?' unidades':' USD')+' y '+signed(r.net)+' USD tras montaje':'Periodo no comparable',next:r.verdict==='repeat'?'Repetir con las mismas condiciones.':r.verdict==='revert'?'Conservar Naranja. Buscar otra alternativa.':'Repetir sin la promoción.'};
+ state.record.decision=d;
+ journal.set(alert?'F01-pendiente':evidenceKey(state.goal,state.variant),{mode:alert?'hold':r.verdict,id:d.item.id,name:d.item.name})
+ state.page=3;render(true)
+}
+
+function dialog(title,body){
+ popup.innerHTML=`<div class="box-title"><h2 id="dtitle">${title}</h2>${btn('close',icon('close'),'','aria-label="Cerrar"')}</div><div class="inside">${body}</div>`
+ if(!popup.open)popup.showModal();popup.scrollTop=0;
+}
+function fixtureBook(){
+ dialog('¿Qué permite cada mueble?',`<p>Parte de una plantilla y confirma las diferencias de cada tienda. Estas seis fichas son ejemplos.</p>
+ <div class="profiles" role="group" aria-label="Tipo de mueble">${profiles.map(([i,t],n)=>btn('type',icon(i)+t,'',`data-n="${n}" aria-pressed="${n===state.fixture}"`)).join('')}</div>
+ <div id="profileText" aria-live="polite"></div><div class="bar">${btn('close','Volver a la prueba de la nevera','primary')}</div>`)
+ drawProfile()
+}
+function drawProfile(){
+ const [i,t,goal,move,hard,kpi]=profiles[state.fixture];
+ for(const b of popup.querySelectorAll('[data-cmd="type"]'))b.setAttribute('aria-pressed',+b.dataset.n===state.fixture?'true':'false');
+ $('profileText').innerHTML=`<div class="profile"><h3>${goal}</h3></div>${[['plan','Puede proponer',move],['hold','Antes de mover',hard],['target','Cómo evaluar',kpi]].map(([ic,label,val])=>`<div class="item">${icon(ic)}<div><b>${label}</b><p>${val}</p></div></div>`).join('')}`
+}
+function levelSheet(d){
+ const fixed=d.height===null?'Medición pendiente':`80 cm de ancho, 32 de fondo y ${d.height} de alto`;
+ dialog('F01 · Nevera de bebidas',`<p>Nivel 2 desde abajo. La franja de la derecha es la única que se evalúa. Las posiciones se cuentan desde la izquierda.</p>
+ ${facts([['Espacio útil',fixed],['Límite de carga','24 kg por nivel'],['Montaje',d.height===null?'Pendiente de validación':'10 frentes × 4 de fondo, una capa'],['Envases','8 × 8 × 22 cm y 500 g. Tónica XL mide 30 cm de alto y pesa 700 g.'],['Capacidad',d.height===null?'Por confirmar':'40 unidades'],['Peso del plano',d.height===null?'Por confirmar':d.load.toFixed(1).replace('.',',')+' kg'],['Protegido',d.variant===3?'El nivel completo':'4 de agua, 2 de té y 2 de Naranja al frente'],['Reserva R01',d.variant===6?'Sin espacio confirmado':'8 lugares libres para Naranja'],['Reserva R02',d.variant===2?'Sin Cítrico disponible':'8 unidades libres de cada alternativa para el montaje']])}
+ ${notice('Ejemplo con espacio de manipulación ya descontado. Se supone que se validaron temperatura, ventilación, cierres, precios y reposición, salvo la incidencia elegida.','info','note space')}
+ <div class="bar">${btn('fixtures','Ver otros tipos de mueble','secondary')}${btn('close','Volver a la propuesta','primary')}</div>`)
+}
+function inputs(d){
+ dialog('Cómo llega a la propuesta',`<p>La tienda mantiene las excepciones locales. Las reglas comunes vienen del equipo comercial.</p>
+ ${list([
+ ['Elegir el objetivo','La cadena protege el surtido básico. Se compara el desempeño de los productos según el objetivo del nivel. Se revisa también el margen de todas las bebidas.'],
+ ['Respetar los límites','Se comparan 16 cm del extremo derecho. Se comprueban medidas, carga, disponibilidad, contrato y destino del producto que sale.'],
+ ['Comparar con lo que ya existe','La muestra de siete días en tiendas similares sirve para ordenar opciones. Solo se ensaya un cambio si alguna opción compatible supera a Naranja. En empate se conserva el plano.'],
+ ['Validar en tienda','El responsable aprueba el ensayo, el equipo confirma el montaje y se revisan los resultados con un grupo de referencia.']
+ ])}
+ ${ranking(d)}
+ <p class="notefoot">Las alternativas se consideran autorizadas para la prueba, salvo el bloqueo que selecciones. Los datos son de ejemplo. Las reglas se ejecutan en este dispositivo.</p>
+ <div class="bar">${btn('close','Entendido','primary')}</div>`)
+}
+const issues=['El espacio útil no coincide.','Faltan unidades en la reserva.','La etiqueta o el código no coincide.','Hay un acuerdo que no figura en la ficha.']
+function report(){
+ dialog('Detener la prueba',`<p>Selecciona lo que encontraste. El caso quedará pendiente en la simulación, sin iniciar la medición.</p><div class="stack space">${issues.map((e,i)=>btn('stop',e,'secondary','data-n="'+i+'"')).join('')}</div>`)
+}
+function render(focus=false){
+ const d=state.page===3?state.record.decision:decide();
+ $('steps').innerHTML=['Decidir','Montar','Medir'].map((t,i)=>`<li class="${state.page===i?'on':state.page>i?'past':''}" ${state.page===i?'aria-current="step"':''}><i>${state.page>i?icon('ok','s'):i+1}</i>${t}</li>`).join('')
+ if(state.page===3&&state.record.alert)$('steps').innerHTML='<li class="on"><i>!</i>Montaje pendiente</li>';
+ $('board').innerHTML=[home,mount,outcome,recordPage][state.page](d)
+ if(focus){window.scrollTo(0,0);document.querySelector('h1').focus({preventScroll:true})}
+}
+function resetTrial(){
+ state.page=0;state.trial=0;state.checked=[false,false,false];state.record=null
+}
+function changeInput(name,n){
+ state[name]=n;render();
+ const selector={goal:'[data-cmd="goal"][data-n="'+n+'"]',variant:'#case',trial:'[data-cmd="trial"][data-n="'+n+'"]'}[name];
+ document.querySelector(selector)?.focus({preventScroll:true})
+}
+document.addEventListener('change',e=>{
+ const t=e.target
+ if(t.id==='case'&&state.page===0)return changeInput('variant',+t.value)
+ if(t.hasAttribute('data-check')&&state.page===1){
+  state.checked[+t.dataset.check]=t.checked
+  document.querySelector('[data-cmd="measure"]').disabled=!state.checked.every(Boolean)
+ }
+})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cmd]');if(!b||b.disabled)return;
+ const a=b.dataset.cmd,n=+b.dataset.n,d=decide();
+ if(a==='close')return popup.close()
+ if(a==='restart'){popup.close();journal.clear();state=blank();return render(true)}
+ if(a==='again'&&state.page===3){resetTrial();return render(true)}
+ if(a==='fixtures')return fixtureBook()
+ if(a==='type'){state.fixture=n;return drawProfile()}
+ if(a==='profile')return levelSheet(d)
+ if(a==='context')return inputs(d)
+ if(a==='home'){resetTrial();return render(true)}
+ if(a==='base'){if(lastLearning())journal.clear();state=blank();return render(true)}
+ if(a==='goal'&&state.page===0)return changeInput('goal',n)
+ if(a==='approve'&&state.page===0&&d.change){state.page=1;return render(true)}
+ if(a==='measure'&&state.page===1&&state.checked.every(Boolean)){state.page=2;return render(true)}
+ if(a==='issue'&&state.page===1)return report()
+ if(a==='stop'&&state.page===1&&issues[n]){popup.close();return saveResult(d,issues[n])}
+ if(a==='trial'&&state.page===2)return changeInput('trial',n)
+ if(a==='finish'&&state.page===2)return saveResult(d)
+ if(a==='print'&&state.page===3)window.print()
+})
+popup.addEventListener('click',e=>{if(e.target===popup)popup.close()})
+$('library').innerHTML=icon('book')+'Ver muebles'
+render()
+
+</script>
+</body></html>
