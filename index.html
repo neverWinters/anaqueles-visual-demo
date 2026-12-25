@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f1">
+<meta name="color-scheme" content="light">
+<title>Plano de tienda | Distribución en anaqueles</title>
+<style>
+:root{--paper:#f6f5f0;--ink:#262720;--muted:#6c6c63;--stroke:#e4e3dc;--accent:#d84a12;--hot:#fe632a;--tint:#fff0e7;--deep:#a5350a;--green:#1b644f;--radius:18px;--bg:#fff;--thin:#f0efe9;--gap:16px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;outline-offset:3px;background:none;padding:0;font-weight:600;transition:background .16s ease,color .16s ease}button:hover{background:#f3f2ed}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:3px solid #11788b;outline-offset:2px}a{color:var(--deep)}h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.15;letter-spacing:-.04em}h1{font-size:20px}h2{font-size:19px}h3{font-size:16px}strong{font-weight:700}small,.micro{font-size:12px;color:var(--muted);line-height:1.45}.sm{font-size:13px}.hide,[hidden]{display:none!important}.line{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.wrap{width:min(1500px,100%);margin:0 auto;padding-inline:clamp(16px,3vw,52px)}
+header{border-bottom:1px solid var(--stroke);background:#fff}header>.wrap{min-height:79px}.brand{gap:13px}.logo{background:var(--hot);display:grid;place-items:center;width:42px;height:42px;border-radius:13px;flex-shrink:0}.brand small{display:block;margin-top:2px}.icon{width:17px;height:17px;flex-shrink:0;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;display:inline-block;vertical-align:middle}.btn{min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:8px 14px;font-size:13px;white-space:nowrap;border:1px solid #deddd4;background:#fff}.dark{background:var(--ink);border-color:var(--ink);color:#fff}.dark:hover{background:#44443d}.compact{padding:8px 11px}.orange{background:var(--tint);color:var(--deep);border:0}.orange:hover,.tile:has(input:checked){background:#ffe4d6}
+main{padding-block:22px 10px}.grid{display:grid;grid-template-columns:clamp(252px,21vw,315px) minmax(0,1fr) clamp(271px,22vw,318px);gap:var(--gap);align-items:start}
+.panel{background:var(--bg);border-radius:var(--radius);border:1px solid var(--stroke);min-width:0;box-shadow:0 2px 3px #40351903;overflow:hidden}.pad{padding:18px}.pad+.pad{border-top:1px solid var(--stroke)}.section{margin-top:16px}.over{font-weight:700;font-size:11px;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}.code{color:var(--deep);background:var(--tint);font-size:12px;font-weight:700;letter-spacing:.035em;line-height:1;padding:7px 9px;border-radius:7px;display:inline-block}
+#shop h2{font-size:17px}#shop p{margin-top:6px}#plan{margin:6px auto 4px;width:100%;max-width:290px}svg{display:block}#plan svg{overflow:visible;width:100%;height:auto}svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}svg [role=button]{cursor:pointer}svg [role=button]:focus-visible{outline:none}#plan [role=button]:focus-visible rect.activebox,#plan [role=button]:hover rect.activebox{stroke:#bd4316;stroke-width:2px}#plan text{user-select:none;-webkit-user-select:none}
+.totals{display:grid;grid-template-columns:auto 1fr;gap:8px 10px}.totals dd,.totals dt{margin:0}.totals dd{text-align:right;font-weight:700;white-space:nowrap}.totals dt{color:#57584e}.totals{margin:12px 0 0;font-size:13px}.totals>dt.bold,.totals>dd.bold{border-top:1px solid var(--stroke);padding-top:9px;color:var(--ink);font-weight:700}.key{display:flex;align-items:center;gap:8px;margin-top:9px}.key:before{content:"";width:8px;height:8px;flex-shrink:0;border-radius:3px;background:var(--hot)}.shopbar{height:8px;background:#e4e3da;border-radius:10px;overflow:hidden;display:flex;margin-top:14px;gap:2px}.shopbar span{display:block}.foot{margin:15px auto 10px;max-width:1130px;color:var(--muted);font-size:12px;text-align:center}.head{padding:17px 19px 0}.selector{display:flex;align-items:center;gap:9px;min-width:0;position:relative}.selector select{font-weight:700;font-size:23px;letter-spacing:-.04em;border:0;padding:3px 20px 3px 0;max-width:100%;background:none;appearance:none;-webkit-appearance:none}.selector svg{position:absolute;right:0;pointer-events:none}.seg{border-radius:11px;padding:4px;background:#efefe9;display:flex;gap:1px;align-items:center}.seg button{border-radius:8px;padding:7px 10px;font-size:12px;color:#626359}.seg button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 2px 4px #2e30151a}
+#showPlan{display:none}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 6px;gap:0}.metric{text-align:left;padding:0 0 0 8%;border-left:1px solid var(--stroke)}.metric:first-child{padding:0;border:0}.metric b{display:block;letter-spacing:-.052em;font-size:27px;font-weight:700;line-height:1.1;margin-bottom:3px}.metric span{display:block;font-size:12px;color:#64645c;line-height:1.25}.metric b i{font-size:.57em;font-weight:500;font-style:normal;letter-spacing:0}
+#front{margin:14px 13px 0;position:relative;display:grid;place-items:center;min-height:220px;background:radial-gradient(ellipse at 50% 20%,#fcfbf8,#f4f2eb);border-radius:13px;border:1px solid #ebe9df;overflow:hidden}#front svg{width:100%;height:auto;max-height:min(54vh,535px);min-height:240px;touch-action:manipulation}#front .highlight{transition:stroke .15s ease}#front [role=button]:hover .highlight,#front [role=button]:focus-visible .highlight{stroke:#d74f14;stroke-width:2;stroke-dasharray:5 3}#front [aria-pressed=true]:hover .highlight{stroke-dasharray:none}
+.caption{padding:9px 15px;color:#646358;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:6px}.legend{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}.swatch{display:inline-block;width:11px;height:11px;border:1.6px solid var(--hot);background:var(--tint);border-radius:3px}.current{margin:1px 13px 14px;border-radius:11px;background:#fff2e9;display:flex;align-items:center;justify-content:space-between;gap:9px;text-align:left;width:calc(100% - 26px);padding:11px 14px;color:#55290e}.current:hover{background:#ffe9d8}.current small{color:#79472c;font-weight:500;font-size:12px}.current strong{font-size:17px;letter-spacing:-.03em}.current .icon{display:none}
+.ranges{padding:0 19px 17px}.ranges .line{margin:0}.ranges h3{font-size:15px}.sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:11px}.sliders label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 4px;align-items:center;color:var(--muted);font-size:13px}.sliders output{font-size:14px;font-weight:700;color:var(--ink)}input[type=range]{display:block;margin:0;accent-color:var(--hot);width:100%;cursor:pointer;height:23px;grid-column:1/-1}.steps{display:inline-flex;align-items:center;gap:3px}.steps button{display:grid;place-items:center;width:31px;height:32px;font-size:19px;color:var(--ink);background:var(--thin);border-radius:8px}.steps button:disabled{color:#b6b3aa;cursor:default}.steps button:not(:disabled):hover{background:#ffe9dc;color:var(--deep)}.steps input{width:46px;height:32px;padding:3px 0;border:1px solid #d8d8cf;border-radius:7px;background:white;text-align:center;font-weight:700;font-size:15px;appearance:textfield;-moz-appearance:textfield}.steps input::-webkit-inner-spin-button{appearance:none;margin:0}.field{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;line-height:1.25;margin-top:11px}.field>span{flex:1}.producthead{gap:10px;align-items:center}.producthead>div:last-child{min-width:0;flex:1}.producthead h2{font-size:20px;margin:7px 0 3px;line-height:1.1}.producthead .code{font-size:11px}.mini{background:#f6f5ef;border-radius:12px;display:grid;place-items:center;width:56px;height:87px;flex-shrink:0;padding:6px}.mini svg{height:75px;width:44px}.picker{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:14px}.picker button{background:#faf9f6;border-radius:8px;border:1.5px solid transparent;padding:5px 0;display:grid;place-items:center;position:relative}.picker button:hover{background:#f0eee8}.picker button[aria-pressed=true]{border-color:var(--hot);box-shadow:0 0 0 .5px var(--hot);background:var(--tint)}.picker svg{width:25px;height:36px}.picker button[data-missing=true]:after{content:"!";position:absolute;top:-4px;right:-3px;width:15px;height:15px;line-height:15px;border-radius:50%;font-size:11px;color:white;background:#a33b0a}
+.math{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:2px;margin:13px 0;padding:11px;border-radius:11px;background:#f5f4ef}.math span{font-weight:600;color:#7b786b;font-size:17px}.math b{display:block;font-size:24px;letter-spacing:-.04em;line-height:1.1}.math small{font-size:11px}.math>div:last-child b{color:var(--deep)}.bar{height:8px;background:#e3e0d6;display:flex;overflow:hidden;border-radius:5px;margin-top:14px}.bar span{display:block;min-width:0}.tip{padding:10px 11px;font-size:13px;line-height:1.38;background:#ebf4ef;color:#20503f;border-radius:10px;margin-top:12px}.tip.warn{background:#fff0e3;color:#803a0c}.alert{font-size:13px;background:#fff0e3;padding:10px;border-radius:11px;margin:9px 15px 0;color:#8a3808}.narrow{padding:15px 17px}.heading{display:flex;align-items:center;justify-content:space-between;gap:5px}.heading .micro{font-weight:500}.topline{border-top:1px solid var(--stroke);padding-top:14px}.sum{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:13px;gap:5px 8px}.sum b{text-align:right}.sum small{font-size:13px}.sum .need{color:#a23605}.shelfdetail{margin-top:12px;width:100%;border-collapse:collapse;font-size:12px;color:var(--muted)}.shelfdetail th,.shelfdetail td{padding:5px 1px;text-align:right}.shelfdetail th:first-child,.shelfdetail td:first-child{text-align:left}.shelfdetail td{border-top:1px solid var(--stroke);color:var(--ink)}.shelfdetail th{font-weight:500}.shelfdetail .pick td{color:var(--deep);font-weight:700}
+details{background:white;border:1px solid var(--stroke);border-radius:14px;margin-top:var(--gap);padding:14px 18px;font-size:13px;color:#5b5c53}summary{font-size:14px;font-weight:600;color:var(--ink)}details p{margin:10px 0;max-width:930px;line-height:1.55}.info{display:grid;grid-template-columns:1fr 1fr;gap:20px}dialog{background:#fff;color:inherit;border:0;box-shadow:0 22px 120px #1a1c1566;padding:0;border-radius:22px;width:min(1024px,calc(100vw - 30px));max-width:none;max-height:91dvh;margin:auto}dialog::backdrop{background:#27272075;backdrop-filter:blur(4px)}dialog .tools{padding:16px 20px;position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--stroke)}dialog .body{padding:18px 20px 24px}dialog .tools h2{font-size:19px}.tools .btn{padding:6px 10px}.scroll{overflow:auto}.report{width:100%;border-spacing:0;white-space:nowrap;font-size:13px;margin:14px 0 10px}.report td,.report th{padding:9px 8px;border-bottom:1px solid var(--stroke);text-align:right}.report td:first-child,.report th:first-child,.report td:nth-child(2),.report th:nth-child(2){text-align:left}.report th{font-weight:600;background:var(--thin);color:#5c5c52}.report .group th{background:#fcebdd;color:#843107;text-align:left}.report .total th{font-weight:bold;background:#ecebe6}.report .nb{color:#9b350d;font-weight:700}.mobile_only{display:none}.mobile-select{display:none}#mapmodal{width:min(390px,calc(100vw - 26px))}#mapmodal .panel{border:0}#mapmodal #plan{max-width:245px}#mapmodal .pad{padding:14px 22px}#mapmodal .tools{padding:9px 18px}#mapmodal .firsttitle{display:none}
+@media(max-width:1180px){.wrap{padding-inline:17px}.grid{grid-template-columns:245px minmax(0,1fr) 253px;gap:12px}.pad,.narrow{padding:15px 13px}.head{padding:15px 14px 0}.producthead h2{font-size:18px}.seg button{font-size:12px;padding:7px 8px}.selector select{font-size:20px}.sliders{gap:12px}.ranges{padding-inline:15px}.metric b{font-size:24px}.metric span{font-size:11.5px}.sliders label{font-size:12px}.sliders output{font-size:13px}.smdown{display:none}}
+@media(max-width:1020px){.grid{grid-template-columns:minmax(0,1fr) 268px}.mobile_only{display:flex}.grid>#mapArea{display:none}#showPlan{display:inline-flex}.selector select{font-size:21px}.mapbutton{padding:6px 9px;font-size:12px;min-height:34px}.head>.line{flex-wrap:wrap}.mobile-select{display:none}.brand h1{font-size:19px}.brand .logo{width:37px;height:37px}.pad,.narrow{padding:16px 14px}#front svg{max-height:none}}
+@media(max-width:780px){:root{--radius:15px;--gap:11px}.wrap{padding-inline:12px}.grid{display:flex;flex-direction:column;align-items:stretch;gap:12px}header>.wrap{min-height:66px}.brand{gap:8px}.brand h1{font-size:17px}.brand small{font-size:11px}.brand .logo{width:35px;height:35px;border-radius:10px}.actions{gap:6px}.actions .btn{min-height:35px;padding:8px 10px;font-size:12px;gap:6px}.actions .compact{padding:8px 9px}.no-mobile{display:none!important}main{padding-top:12px}.grid #inspector{display:grid;grid-template-columns:1fr 1fr}#inspector .pad+.pad{border:0;border-left:1px solid var(--stroke)}#inspector .pad{padding:16px}#front svg{max-height:415px}.current .icon{display:block}.info{display:block}.mainpanel .caption{padding-block:8px}.metrics{margin-top:14px}.metric b{font-size:24px}.metric span{font-size:12px}.head{padding:13px 14px 0}.sliders input{height:27px}.narrow .mini{height:78px}.narrow .mini svg{height:68px}.narrow .micro{font-size:12px}.field .steps input{font-size:16px}.tools h2{flex:1}.tools .btn span{display:none}dialog .tools{padding:12px 13px}dialog .body{padding:13px 14px}.btn{min-height:36px}.foot{padding:0 8px 6px}.sliders label{font-size:13px}}
+@media(max-width:565px){.head>.line{gap:8px}.head .selector{flex:1}.selector select{font-size:22px}.head .seg{width:100%;margin-top:2px}.head .seg button{flex:1;font-size:13px;padding:6px}.segmentintro{display:none}.metrics{margin-block:12px 3px}.metric b{font-size:22px}.metric span{font-size:11px}.metric{padding-left:9px}.metric:first-child{padding-left:0}#front{margin:11px 8px 0;min-height:0}#front svg{min-height:0}.current{padding:10px 11px;margin:0 9px 13px;width:calc(100% - 18px);gap:5px}.current .icon{width:15px}.current strong{font-size:16px}.current small{font-size:11px}.caption{padding-inline:11px;font-size:11px}.caption .legend{display:none}.mainpanel .caption{justify-content:center}#inspector .pad{padding:16px}#inspector .pad+.pad{border-left:0;border-top:1px solid var(--stroke)}.grid #inspector{display:block}.sliders{gap:12px}.sliders label{display:block;font-size:12px}.sliders output{display:block;font-size:16px;padding-top:2px}.ranges{padding:0 14px 11px}.ranges h3{font-size:14px}.ranges .micro{font-size:11px}.sliders input{height:25px}.sliders{margin-top:8px}.picker button{height:51px}.picker svg{height:39px;width:30px}.narrow .math{padding:12px 18px}.producthead h2{font-size:22px}.field{font-size:14px}.steps button,.steps input{height:36px;width:40px}.steps input{width:54px}.producthead .code{font-size:12px}.narrow .mini{height:85px;width:60px}.narrow .mini svg{height:75px;width:45px}.report td,.report th{padding:8px 7px}#listmodal .tools h2{font-size:16px}.report{font-size:12px}.caption{font-size:11.5px}.orange{padding-inline:11px}.miniheader{word-break:normal}.reset span{display:none}}
+@media(max-width:375px){.brand .logo{display:none}.actions .btn{padding-inline:8px}.brand h1{font-size:16px}.selector select{font-size:20px}.metric span{font-size:10.5px}.current .icon{display:none}.current small{font-size:10.5px}.caption{font-size:11px}.mainpanel .micro{font-size:10.5px}.sliders{gap:9px}.metric b{font-size:20px}.wrap{padding-inline:9px}}
+@media print{@page{size:A4 landscape;margin:9mm}body{background:#fff;color:#111}header,main,#mapmodal,.tools .btn,.tools button{display:none!important}#listmodal:not([open]){display:none}#listmodal[open]{border:0;box-shadow:none;position:static!important;width:100%;max-height:none;overflow:visible;max-width:none}dialog::backdrop{background:none}#listmodal .tools{position:static;padding:3px 0 8px}#listmodal .body{padding:6px 0}.report{font-size:9pt;margin:6px 0}.report th,.report td{padding:3px;border-color:#bbb}.scroll{overflow:visible}body:not(:has(#listmodal[open])) main{display:block!important}.report tr{break-inside:avoid}.report tbody{break-inside:avoid}.report thead{display:table-header-group}.micro{font-size:8pt}.alert{margin-top:5px}}
+.caption{padding:8px 13px}.caption button{display:flex;align-items:center;gap:6px;background:#f1f0ea;color:#43433c;font-size:12px;line-height:1.2;padding:9px 10px;border-radius:8px}.caption button:hover{background:#e6e6dd}.caption [aria-pressed=true]{color:#9f3408;background:#ffede0}.caption .icon{width:15px;height:15px}.ordernote{font-size:12px;color:#615749;padding:0 15px 10px}.packsize{padding:0;margin-top:10px;border:0}.packsize summary{color:#9f3508;font-size:12px;padding:3px 0}.packsize .micro{margin-top:8px}.packsize .field{font-size:13px;margin-top:7px}.field .steps button{min-width:29px}.packsize .steps input{width:44px}.chooser{display:flex;align-items:center;gap:7px}.chooser>small{font-size:12px}.warningbox{padding:0 0 12px}.warningbox .alert{margin:0 13px}.order-arrow{flex-shrink:0}@media(max-width:1200px){.chooser>small{display:none}}@media(max-width:565px){.head .chooser{width:100%}.chooser>small{display:block;font-size:12px}.head .seg{width:auto;flex:1}.caption{justify-content:space-between!important;padding:8px 10px;gap:8px}.caption button{padding:9px 7px;gap:4px;font-size:11.5px}.caption span{font-size:11px}.ordernote{font-size:11px}.order-arrow .icon{width:13px;height:13px}}@media(max-width:355px){.caption .icon{display:none}.caption .order-arrow{font-size:11px}.chooser>small{font-size:11px}.head .seg button{font-size:12px}}@media print{.report th,.report td{padding:2px 3px;font-size:8.5pt}.report{font-size:8.5pt}dialog .body p{font-size:9pt}#listmodal .tools{padding:0 0 5px}#listmodal .body{padding:4px 0}#listmodal .report{margin:6px 0}} @media print{.mobile_only{display:none!important}.report th,.report td{padding:1.5px 3px}#listmodal .body p{font-size:8.5pt}}</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;overflow:hidden;width:0;height:0" aria-hidden="true">
+<symbol id="i-plan" viewBox="0 0 24 24"><path d="M3 20V4h18v16H3Zm7-16v6h11M3 14h6v6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.4 8M3 4v6h6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M7 6h14M7 12h14M7 18h14M3 6h.1M3 12h.1M3 18h.1"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6ZM17 11h1"/></symbol>
+<symbol id="i-downfile" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</svg>
+<header><div class="wrap line between">
+<div class="line brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v20M23 3v20M3 12h20M3 21h20M8 7v1m5-4v4m5-2v2M8 16v1m5-1v1m5-1v1"/></g></svg></div><div><h1>Plano de tienda</h1><small>Demo con datos ficticios</small></div></div>
+<div class="line actions"><button class="btn compact reset" id="reset" title="Restablecer el ejemplo" aria-label="Restablecer el ejemplo"><svg class="icon"><use href="#i-reset"/></svg><span class="no-mobile">Reiniciar</span></button>
+<button class="btn dark" id="openlist"><svg class="icon"><use href="#i-list"/></svg><span class="no-mobile">Guía de montaje</span><span class="mobile_only">Montaje</span></button></div>
+</div></header>
+<main class="wrap">
+<div class="grid">
+<div id="mapArea"><aside class="panel" id="shop">
+<div class="pad"><h2 class="firsttitle">Plano de la tienda</h2><p class="micro">Selecciona un módulo para ver sus estantes.</p>
+<div id="plan"></div><div id="locations"></div></div>
+<div class="pad"><h2>Los cuatro módulos</h2><div id="whole"></div><p class="micro key">Solo se cuentan los productos de exhibición.</p></div>
+</aside></div>
+<section class="panel mainpanel" aria-label="Frente del módulo">
+<div class="head"><div class="line between">
+<div class="selector"><span id="mcode" class="code">M01</span><select id="module" aria-label="Seleccionar módulo"><option value="0">Bebidas</option><option value="1">Despensa</option><option value="2">Snacks</option><option value="3">Cuidado</option></select><svg class="icon"><use href="#i-down"/></svg></div>
+<button class="btn orange mapbutton mobile_only" id="showPlan"><svg class="icon"><use href="#i-plan"/></svg>Ver plano</button>
+<div class="chooser"><small>Frentes</small><div class="seg" role="group" aria-label="Reparto del espacio"><button id="uniform" aria-pressed="false">Uniforme</button><button id="sales" aria-pressed="true">Por ventas</button></div></div></div>
+<div class="metrics" id="metrics" aria-live="polite"></div></div>
+<div id="front"></div>
+<div class="caption"><button type="button" id="order" aria-pressed="false" class="order-arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4m-4 4 4-4 4 4m8-4v16m4-4-4 4-4-4"/></svg><span id="orderLabel">Ordenar por venta</span></button><span>Toca un producto para ver su ubicación.</span></div><div class="ordernote" hidden id="orderNote" aria-live="polite"></div>
+<button type="button" class="current" id="selected"></button>
+<div class="ranges"><div class="line between"><h3>Medidas útiles</h3><span class="micro">En centímetros, por nivel</span></div>
+<div class="sliders">
+<label>Ancho <output id="wval" for="w">120 cm</output><input type="range" min="50" max="160" step="1" value="120" id="w" aria-label="Ancho del estante en centímetros"></label>
+<label>Fondo <output id="dval" for="d">36 cm</output><input type="range" min="5" max="60" step="1" value="36" id="d" aria-label="Fondo del estante en centímetros"></label>
+<label>Alto libre <output id="hval" for="h">32 cm</output><input type="range" min="12" max="48" step="1" value="32" id="h" aria-label="Altura libre de cada nivel en centímetros"></label>
+</div></div>
+<div class="warningbox" id="warningBox" hidden><p id="warning" class="alert"></p></div>
+</section>
+<aside class="panel" id="inspector" aria-label="Producto seleccionado" tabindex="-1">
+<div class="pad narrow">
+<div id="product"></div>
+<div class="picker" id="picker" aria-label="Elegir producto"></div>
+<details class="packsize"><summary>Editar medidas del envase</summary><div class="field" data-field="w" data-name="Ancho (cm)" data-min="4" data-max="30"></div><div class="field" data-field="d" data-name="Fondo (cm)" data-min="3" data-max="40"></div><div class="field" data-field="h" data-name="Alto (cm)" data-min="4" data-max="45"></div><p class="micro">Modifica el espacio del envase seleccionado. Su peso de ejemplo se mantiene fijo.</p></details><div id="formula"></div>
+<div class="field" data-field="v" data-name="Venta diaria" data-max="100"></div>
+<div class="tip" id="rule"></div>
+</div>
+<div class="pad narrow">
+<h3>Reposición del producto</h3>
+<div class="field" data-field="s" data-name="En el anaquel" data-max="300"></div>
+<div class="field" data-field="b" data-name="En el depósito" data-max="300"></div>
+<div id="restock" aria-live="polite"></div>
+</div>
+</aside>
+</div>
+<details id="help"><summary>Cómo se calcula el espacio</summary><div class="info">
+<div><p><strong>Plano.</strong> La tienda de ejemplo mide 5 × 6 m. La sala incluye caja y pasillos. El depósito ocupa la franja posterior. Cada bloque del plano representa la huella del módulo con las medidas útiles introducidas. Las paredes y el grosor de los muebles son ilustrativos. La superficie de bandejas suma el área de los tres niveles de cada módulo y se mide por separado del piso.</p>
+<p><strong>Ubicaciones.</strong> M01 es el módulo 1. N1 es el nivel inferior y N3 el superior. P01 va a la izquierda y P02 a la derecha. Cuando solo cabe un producto, este ocupa P01. Las referencias sin espacio quedan marcadas para revisión. Cada pareja comparte un nivel. Al ordenar por venta, la pareja con el envase más pesado queda abajo. De las otras dos, la que más vende al día va al centro. Si caben ambas referencias, la más vendida queda a la izquierda. Los empates mantienen el orden original. La vista frontal muestra envases propuestos, no un conteo de los que hay.</p>
+<p><strong>Capacidad.</strong> Un frente es una fila de producto que se ve desde el pasillo. En cada fila caben tantas unidades enteras como permita el fondo, incluida la primera. Se descartan envases que excedan el espacio útil. Se asume una sola capa, sin apilar ni girar envases.</p></div>
+<div><p><strong>Uniforme.</strong> Se asigna un frente por producto que quepa. El siguiente frente se da al que ocupa menos ancho entre los que todavía caben.</p>
+<p><strong>Por ventas.</strong> Se mantiene un frente por producto que quepa. El siguiente se da al que tenga menos días cubiertos según su capacidad y venta diaria. En empate se elige la posición izquierda. Un producto sin ventas conserva solo un frente en este modo.</p>
+<p><strong>Alcance.</strong> Los ajustes se hacen por módulo. Se proponen traslados desde el depósito de la misma tienda. Un hueco restante señala una revisión de surtido, sin generar pedidos. Para usarlo en una tienda real se requieren medidas, fotos, conteos y una revisión de circulación, peso y seguridad.</p></div>
+</div></details>
+<p class="foot">Simulación por reglas con dimensiones e inventario de ejemplo. Sin cámaras, IA conectada ni acceso a sistemas de tienda. Los cambios se borran al recargar.</p>
+</main>
+<dialog id="mapmodal" aria-labelledby="maptitle"><div class="line between tools"><h2 id="maptitle">Plano de la tienda</h2><button class="btn compact" aria-label="Cerrar plano" data-close="mapmodal"><svg class="icon"><use href="#i-close"/></svg></button></div><div id="mapBody"></div></dialog>
+<dialog id="listmodal" aria-labelledby="listtitle"><div class="line between tools"><h2 id="listtitle">Guía de montaje</h2><div class="line"><button class="btn" id="csv" aria-label="Descargar CSV"><svg class="icon"><use href="#i-downfile"/></svg>CSV</button><button class="btn dark" id="print" aria-label="Imprimir guía"><svg class="icon"><use href="#i-print"/></svg><span>Imprimir</span></button><button class="btn compact" aria-label="Cerrar guía" data-close="listmodal"><svg class="icon"><use href="#i-close"/></svg></button></div></div><div class="body" id="listbody"></div></dialog>
+<dialog id="resetmodal" aria-labelledby="resettitle" style="max-width:380px"><div class="body"><h2 id="resettitle">Restablecer el ejemplo</h2><p style="margin:12px 0 18px">Se descartarán los cambios de los cuatro módulos.</p><div class="line between"><button class="btn" data-close="resetmodal">Cancelar</button><button class="btn dark" id="confirm">Restablecer</button></div></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),num=(n,k=0)=>Number(n).toLocaleString("es-VE",{minimumFractionDigits:k,maximumFractionDigits:k}),unit=n=>n===1?"unidad":"unidades";
+const names=['Bebidas','Despensa','Snacks','Cuidado'];
+function createStore(){
+const data=[
+[120,36,32,[
+['Agua mineral','bottle',9,9,30,10,20,4,'#339cc2','#d4eef0','OLA'],
+['Té de limón','bottle',9,9,28,5,9,7,'#1b754e','#efb959','TÉ'],
+['Jugo de naranja','box',8,9,22,12,24,10,'#f67713','#ffce5d','NAR'],
+['Jugo de guayaba','box',8,9,22,6,18,5,'#ce3556','#ff9899','GUA'],
+['Lima con gas','can',7,7,15,11,26,10,'#138675','#96cf59','LIMA'],
+['Soda de cereza','can',7,7,15,8,23,9,'#9e3156','#ea5757','ROJA']]],
+[100,32,29,[
+['Aceite vegetal','bottle',10,10,27,5,10,3,'#c28816','#f1d170','SOL'],
+['Vinagre','bottle',9,9,24,3,9,7,'#8b3f1f','#b67540','VID'],
+['Arroz','bag',14,8,22,12,11,6,'#1b8291','#f8efe1','ARROZ'],
+['Caraotas','bag',13,7,19,6,8,6,'#462d57','#cb8d59','GRANO'],
+['Tomate','can',8,8,11,11,26,12,'#c3482c','#ef7551','ROJO'],
+['Maíz dulce','can',8,8,11,9,18,16,'#d98a16','#f3d462','MAÍZ']]],
+[110,40,31,[
+['Papas rústicas','bag',18,9,28,7,11,3,'#c84d12','#f7b03b','PAPAS'],
+['Plátano','bag',15,8,24,9,8,12,'#548331','#e2bc30','CHIPS'],
+['Galletas','box',13,7,21,6,14,8,'#a1442b','#dd8c59','CACAO'],
+['Avena','box',12,6,21,4,12,4,'#29698f','#76b9c9','AVENA'],
+['Maní salado','can',8,8,13,4,13,12,'#674431','#dca561','MANÍ'],
+['Nueces','can',9,9,15,3,15,3,'#9d6988','#714e6b','NUEZ']]],
+[90,30,30,[
+['Jabón líquido','pump',11,9,26,4,8,6,'#306979','#c0dedb','MAR'],
+['Crema de manos','pump',9,8,22,3,9,6,'#c17568','#f0c9be','LUNA'],
+['Champú suave','bottle',8,8,25,5,11,4,'#3b4e94','#a7b2dc','AZUL'],
+['Acondicionador','bottle',8,8,24,2,9,1,'#7b487c','#cba8c8','LILA'],
+['Jabón de avena','box',10,6,12,6,17,5,'#b28542','#eacb93','VETA'],
+['Jabón de aloe','box',10,6,12,5,12,13,'#28977c','#a9d9a2','ALOE']]]];
+const pesos=[[1510,1130,990,980,345,340],[1100,980,900,750,420,360],[190,160,390,350,240,280],[940,790,510,430,165,170]];
+return data.map(([w,d,h,items],id)=>({id,w,d,h,mode:'sales',active:2,ordered:false,items:items.map(([name,shape,w,d,h,v,s,b,color,other,label],i)=>({name,shape,w,d,h,v,s,b,color,other,label,i,weight:pesos[id][i],level:1+Math.floor(i/2),pos:1+i%2}))}))
+}
+let store=createStore(),active=0;
+const code=m=>'M0'+(m.id+1),address=(m,p)=>code(m)+' · N'+p.level+' · P0'+p.pos;
+function layout(m){
+let pairs=[1,2,3].map(n=>m.items.filter(p=>p.level===n));
+if(m.ordered){
+ const weight=pair=>Math.max(...pair.map(p=>p.weight)),sales=pair=>pair.reduce((s,p)=>s+p.v,0);
+ const heavy=pairs.reduce((a,b)=>weight(a)>=weight(b)?a:b);
+ pairs=[heavy,...pairs.filter(q=>q!==heavy).sort((a,b)=>sales(b)-sales(a))];
+ for(const pair of pairs)pair.sort((a,b)=>b.v-a.v||a.i-b.i);
+}
+const levels=[1,2,3].map(level=>{
+const ps=pairs[level-1].map((p,j)=>({...p,level,pos:j+1,deep:Math.floor(m.d/p.d),front:0,reason:p.h>m.h?'Falta altura':p.d>m.d?'Falta fondo':p.w>m.w?'Falta ancho':''}));
+let left=m.w;
+for(const p of ps)if(!p.reason&&p.w<=left){p.front=1;left-=p.w}
+while(left>0){
+ const fit=ps.filter(p=>!p.reason&&p.w<=left&&(m.mode==='uniform'||p.v>0));
+ if(!fit.length)break;
+ const priority=p=>m.mode==='uniform'?p.front*p.w:p.front*p.deep/p.v;
+ fit.sort((a,b)=>priority(a)-priority(b)||a.pos-b.pos);fit[0].front++;left-=fit[0].w;
+}
+for(const p of ps){
+ p.cap=p.front*p.deep;p.gap=Math.max(0,p.cap-p.s);p.move=Math.min(p.b,p.gap);p.need=p.gap-p.move;p.extra=Math.max(0,p.s-p.cap);
+ if(!p.front&&!p.reason)p.reason='Sin ancho disponible';
+}
+if(!ps[0].front&&ps[1].front){ps.reverse();ps[0].pos=1;ps[1].pos=2}
+return{level,ps,left,used:m.w-left}
+});
+const all=levels.flatMap(r=>r.ps),sum=k=>all.reduce((a,p)=>a+p[k],0),c=all.find(p=>p.i===m.active);
+return{levels,all,c,cap:sum('cap'),front:sum('front'),gap:sum('gap'),move:sum('move'),need:sum('need'),extra:sum('extra'),fit:all.filter(p=>p.front>0).length,left:levels.reduce((a,p)=>a+p.left,0)}
+}
+function box(x,y,w,h,fill,r=0,extra=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" rx="'+r+'" '+extra+'/>'}
+function txt(x,y,s,size=13,color='#383832',weight=600,extra=''){return '<text text-anchor="middle" x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="'+weight+'" '+extra+'>'+s+'</text>'}
+const icon=(id)=>'<svg class="icon" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
+function drawPlan(){
+ const mm=store[active];let s='<svg viewBox="0 0 264 290" aria-label="Plano de 5 metros de ancho y 6 de fondo"><defs><pattern id="floor" patternUnits="userSpaceOnUse" width="20" height="20"><rect width="20" height="20" fill="#faf9f6"/><path fill="none" d="M0 20V0H20" stroke="#ebeae4"/></pattern><pattern id="slant" patternUnits="userSpaceOnUse" width="5" height="5"><path d="M-1 4L4 -1M0 5L5 0M4 6L6 4" stroke="#cccbbd" stroke-width=".6"/></pattern></defs>';
+ s+='<path fill="none" stroke="#b8b8ac" d="M32 10v7m0-3h200m0-4v7M22 24h5m-2 0v240m-3 0h5"/>'+box(116,6,32,14,'#fff')+txt(132,18,'5 m',11,'#727268')+box(12,131,16,30,'#fff')+txt(20,149,'6 m',11,'#727268',600,'transform="rotate(-90 20 146)"');
+ s+=box(32,24,200,240,'url(#floor)')+box(32,24,200,60,'#eeece4')+box(40,31,185,10,'url(#slant)')+txt(132,58,'Depósito',13)+txt(132,73,'7,5 m²',11,'#756f63',500);
+ s+='<path d="M110 264H32V24H232V264H154M32 84H180M213 84H232" stroke="#46483f" stroke-width="3.3" fill="none"/><path d="M180 83v-28a28 28 0 0 1 28 28m-94 181a36 36 0 0 1 36-36v36" fill="none" stroke="#adae9f" stroke-width="1"/>';
+ s+=box(42,225,56,24,'#55574d',3)+txt(70,241,'Caja',12,'#fff')+'<path d="M132 113v103m-90-63h177" stroke="#b9b9ad" stroke-width="1.2" stroke-dasharray="3 3"/>'+txt(132,282,'Entrada',12,'#626455');
+ for(const m of store){
+ const x=m.id%2===0?80:184,y=m.id<2?116:185,sel=m===mm,w=m.w*.4,d=m.d*.4;
+ s+='<g role="button" tabindex="0" data-mod="'+m.id+'" aria-label="'+code(m)+' '+names[m.id]+'" aria-pressed="'+sel+'">'+box(x-43,y-21,86,50,sel?'#fff0e4':'#fff',7,'class="activebox" stroke="'+(sel?'#f46626':'#d5d5cd')+'" stroke-width="'+(sel?1.6:1)+'"')+box(x-w/2,y-d/2-4,w,d,sel?'#dc5018':'#8d9283',1.5);
+ for(let k=1;k<m.w/25;k++)s+=box(x-w/2+k*10,y-d/2-3,.8,Math.max(.2,d-2),'#ffffff75');
+ s+=txt(x,y+21,names[m.id],11.6,sel?'#993208':'#4d5145',650)+'</g>'
+ }
+ $('plan').innerHTML=s+'</svg>';
+ const area=store.reduce((s,m)=>s+m.w*m.d/10000,0),sum=k=>store.map(layout).reduce((s,r)=>s+r[k],0);
+ $('locations').innerHTML='<div class="line between"><strong class="sm">Piso total</strong><b>30 m²</b></div><div class="shopbar"><span style="width:75%;background:#828a76"></span><span style="width:25%;background:#d9d4c7"></span></div><dl class="totals"><dt>Sala de venta</dt><dd>22,5 m²</dd><dt>Depósito</dt><dd>7,5 m²</dd><dt>Huella de los módulos</dt><dd>'+num(area,2)+' m²</dd><dt>Caja</dt><dd>0,84 m²</dd><dt class="bold">Resto de sala</dt><dd class="bold">'+num(22.5-area-.84,2)+' m²</dd></dl>';
+ $('whole').innerHTML='<dl class="totals"><dt>Superficie de bandejas</dt><dd>'+num(area*3,2)+' m²</dd><dt>Capacidad total</dt><dd>'+num(sum('cap'))+' u.</dd><dt>Huecos por llenar</dt><dd>'+num(sum('gap'))+' u.</dd><dt>Desde el depósito</dt><dd>'+num(sum('move'))+' u.</dd><dt class="bold">Faltan por cubrir</dt><dd class="bold">'+num(sum('need'))+' u.</dd></dl>';
+}
+function packageArt(p,key,x,y,w,h){
+const color=p.color,other=p.other;let shape='',mark='',z=0;
+if(p.shape==='bottle'||p.shape==='pump'){
+ const pump=p.shape==='pump',neck=pump?11:5,strap=pump?14:24;
+ shape='<path d="M31 '+neck+'H69V'+(strap-4)+'Q69 '+strap+' 78 '+(strap+1)+'Q97 '+(strap+4)+' 97 '+(strap+14)+'V95Q97 100 88 100H12Q3 100 3 95V'+(strap+14)+'Q3 '+(strap+4)+' 22 '+(strap+1)+'Q31 '+strap+' 31 '+(strap-4)+'Z" fill="'+other+'" stroke="#36200b30"/>';
+ if(pump)shape+=box(41,2,18,10,color,2)+box(28,0,65,4,color,1.8)+box(30,8,40,6,color,1);
+ else shape+=box(27,0,46,7,color,2)+box(27,8,46,1.8,color,1);
+ shape+=box(3,43,94,37,color,2)+box(8,85,84,1,'#55330d20')+box(8,88,84,1,'#55330d20')+box(8,91,84,1,'#55330d20');
+ mark='<path d="M5 69Q27 63 50 69T95 65V76H5Z" fill="'+other+'" opacity=".8"/>';z=58;
+}else if(p.shape==='box'){
+ shape=box(1,3,98,96,color,1.5)+'<path d="M1 5L15 0H87L99 5Z" fill="'+other+'"/>'+box(9,0,82,1.8,'#fff4e4',.5)+box(79,5,20,94,'#61280c21')+'<path d="M1 61Q20 83 80 56L99 61V99H1Z" fill="'+other+'"/>';
+ mark='<circle cx="43" cy="63" r="25" fill="#fff0aa"/><circle cx="43" cy="63" r="21" fill="'+color+'"/><path d="M43 44v38M24 63h38M30 50l26 26M56 50L30 76" stroke="#fff6cc" stroke-width="2.2"/><path d="M45 42Q49 25 71 32Q65 42 45 42" fill="#31704d"/>';z=24;
+}else if(p.shape==='can'){
+ shape=box(4,2,92,96,color,8)+box(9,0,82,4,'#a9a9a0',1.7)+box(10,.5,80,1,'#f4f1dc')+box(9,96,82,4,'#b6b5ae',1.5)+'<path d="M4 59L96 31V53L4 83Z" fill="'+other+'"/><path d="M4 87L96 56" stroke="#fff8cc" stroke-width="1.4"/>';
+ mark='<circle cx="52" cy="63" r="15" fill="#feeed2"/><circle cx="52" cy="63" r="10" fill="'+color+'"/>';z=28;
+}else{
+ shape='<path d="M1 1H99L92 13Q101 49 93 86L99 99H1L7 86Q0 50 8 13Z" fill="'+color+'"/>'+box(3,3,94,4,'#0001')+box(3,92,94,5,'#0002')+'<path d="M5 62Q40 50 95 38L94 73Q60 90 6 81Z" fill="'+other+'"/>';
+ mark='<ellipse cx="43" cy="61" rx="25" ry="15" fill="#fff9c9" transform="rotate(-24 43 61)"/><ellipse cx="57" cy="70" rx="22" ry="13" fill="#e6ae5d" transform="rotate(20 57 70)"/>';z=32;
+}
+const a=100*w/h;
+return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+shape+'<g transform="translate(0 60) scale(1 '+w/h+') translate(0 -60)">'+mark+'</g><g transform="translate(0 '+z+') scale(1 '+w/h+')">'+txt(p.shape==='box'?41:50,0,p.label,p.label.length>=5?15:19,'#ffffff',850)+'</g>'+box(5,p.shape==='bottle'?35:6,90,p.shape==='bottle'?63:90,'url(#shine'+key+')',3)+'</svg>'
+}
+function gloss(key){return '<defs><linearGradient id="shine'+key+'"><stop offset="0%" stop-color="#0b1519" stop-opacity=".13"/><stop offset="15%" stop-color="#fff" stop-opacity=".28"/><stop offset="40%" stop-color="#fff" stop-opacity=".03"/><stop offset="72%" stop-color="#111" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".21"/></linearGradient></defs>'}
+function mini(p,key){const w=Math.min(78,144*p.w/p.h),h=w*p.h/p.w;return '<svg aria-hidden="true" viewBox="0 0 86 150">'+gloss(key)+packageArt(p,key,(86-w)/2,(150-h)/2,w,h)+'</svg>'}
+function drawFront(m,r){
+ const H=488,W=760,scale=Math.min(658/m.w,(H-121)/(m.h*3)),bw=m.w*scale,bh=m.h*scale,x=(W-bw)/2+7,top=37+(H-121-bh*3)/2;
+ const range=Math.max(536,bw+103);let s='<svg viewBox="'+(380-range/2)+' 0 '+range+' 488" role="group" aria-label="Propuesta frontal de '+names[m.id]+'">'+gloss('front')+'<defs><linearGradient id="rear" x2="0" y2="1"><stop stop-color="#cdcbbf"/><stop offset=".16" stop-color="#e3e1d7"/><stop offset="1" stop-color="#f7f4e9"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#f4e5c7"/><stop offset="1" stop-color="#e3c7a0"/></linearGradient></defs>';
+ s+='<path stroke="#a7a599" fill="none" d="M'+x+' '+(top-26)+'v14m0-7h'+bw+'m0-7v14"/>'+box(x+bw/2-45,top-33,90,25,'#f8f7f1',7)+txt(x+bw/2,top-13,m.w+' cm',19,'#5d5c51',600);
+ s+=box(x-7,top-3,bw+14,(bh+25)*3+4,'#76756a',4)+box(x-3,top-3,bw+6,(bh+25)*3,'#a5a396',2);
+ let pos=0;
+ for(const l of r.levels.slice().reverse()){
+ const y=top+pos*(bh+25),bot=y+bh;
+ s+=box(x,y,bw,bh,'url(#rear)')+box(x,bot-3,bw,4,'#69675c')+box(x-8,bot,bw+16,22,'url(#wood)',2)+box(x-6,bot+21,bw+12,3,'#836a5266')+txt(x-31,bot-7,'N'+l.level,18,'#635f51',700);
+ let xx=x;
+ for(const p of l.ps){
+ if(!p.front)continue;
+ const sel=p.i===m.active,wp=p.w*scale,hp=p.h*scale,total=wp*p.front;
+ s+='<g class="slot" role="button" aria-pressed="'+sel+'" tabindex="0" data-item="'+p.i+'" aria-label="'+address(m,p)+', '+p.name+', '+p.front+' frentes, '+p.cap+' unidades"><title>'+p.name+' · '+p.front+(p.front===1?' frente × ':' frentes × ')+p.deep+' de fondo</title>'+box(xx,y,total,bh+21,sel?'#ffebd875':'transparent',1);
+ for(let i=0;i<p.front;i++)s+=packageArt(p,'front',xx+wp*i+wp*.016,bot-hp,wp*.968,hp);
+ const label=total>p.name.length*9+68?p.name+' × '+p.front:total>85?p.label+' × '+p.front:'×'+p.front;
+ s+=box(xx+1,bot+1,Math.max(0,total-2),20,sel?'#b53c0d':'#fff9ed',2)+txt(xx+total/2,bot+16,label,Math.min(16,total/Math.max(2,label.length)*1.4),sel?'#fff':'#434337',700);
+ s+=box(xx+1.5,y+1,total-3,bh+19,'none',3,'class="highlight" stroke="'+(sel?'#e95419':'transparent')+'" stroke-width="3"')+'</g>';
+ xx+=total
+ }
+ if(l.left>0){
+ const free=l.left*scale;s+=box(xx,bot+1,free,20,'#ddd7ca',1);if(free>90)s+=txt(xx+free/2,bot+16,l.left+' cm libres',14,'#5b5343');
+ if(l.used===0)s+=txt(x+bw/2,bot-bh/2+4,'Sin envases compatibles',Math.min(17,bw/15),'#79766b',600);
+ }
+ pos++;
+ }
+ s+='</svg>';$('front').innerHTML=s;
+}
+function update(){
+const m=store[active],r=layout(m),p=r.c;
+$('mcode').textContent=code(m);$('module').value=m.id;
+for(const k of ['w','d','h']){$(k).value=m[k];$(k+'val').value=m[k]+' cm'}
+for(const k of ['uniform','sales'])$(k).setAttribute('aria-pressed',m.mode===k);
+$('metrics').innerHTML=[[r.cap,'Unidades que caben'],[r.front,'Frentes visibles'],[r.gap,'Huecos por llenar']].map(([v,l])=>'<div class="metric"><b>'+num(v)+'</b><span>'+l+'</span></div>').join('');
+drawPlan();drawFront(m,r);
+$('product').innerHTML='<div class="line producthead"><div class="mini">'+mini(p,'hero')+'</div><div><div class="code">'+address(m,p)+'</div><h2>'+p.name+'</h2><div class="micro">'+p.w+' × '+p.d+' × '+p.h+' cm · '+num(p.weight)+' g</div></div></div>';
+$('picker').innerHTML=r.all.slice().sort((a,b)=>b.level-a.level||a.pos-b.pos).map(a=>'<button type="button" data-item="'+a.i+'" aria-label="'+a.name+'" title="'+a.name+'" aria-pressed="'+(a.i===p.i)+'" data-missing="'+!a.front+'">'+mini(a,'tile'+a.i)+'</button>').join('');
+$('selected').innerHTML='<div><strong>'+p.name+'</strong><br><small>'+address(m,p)+'</small></div><div style="text-align:right"><strong>'+num(p.cap)+' '+unit(p.cap)+'</strong><br><small>'+(p.reason||p.front+(p.front===1?' frente × ':' frentes × ')+p.deep+' de fondo')+'</small></div>'+icon('right');
+const level=r.levels[p.level-1];
+$('order').setAttribute('aria-pressed',m.ordered);$('orderLabel').textContent=m.ordered?'Deshacer orden':'Ordenar por venta';$('orderNote').hidden=!m.ordered;
+const bottom=r.levels[0].ps,mid=r.levels[1].ps;
+$('orderNote').textContent='N1 se reserva para el par con el envase más pesado ('+num(Math.max(...bottom.map(x=>x.weight)))+' g). N2 reúne el par restante con más ventas ('+num(mid[0].v+mid[1].v)+' al día). Si caben ambos, el más vendido va a la izquierda.';
+$('formula').innerHTML='<div class="math"><div><b>'+p.front+'</b><small>Frentes</small></div><span>×</span><div><b>'+p.deep+'</b><small>De fondo</small></div><span>=</span><div><b>'+num(p.cap)+'</b><small>Unidades</small></div></div><div class="line between micro"><span>N'+p.level+' ocupado</span><strong>'+level.used+' de '+m.w+' cm</strong></div><div class="bar" style="margin-top:6px">'+level.ps.map(a=>'<span style="width:'+a.w*a.front/m.w*100+'%;background:'+a.color+'"></span>').join('')+'</div><div class="line between micro" style="margin-top:5px"><span>'+p.front*p.w+' cm de este producto</span><span>'+level.left+' cm libres</span></div>';
+for(const el of document.querySelectorAll('.field')){
+ const key=el.dataset.field,v=p[key];el.querySelector('input').value=v;el.querySelector('button').disabled=v===+(el.dataset.min||0);el.querySelector('button:last-child').disabled=v>=+el.dataset.max;
+}
+$('rule').className='tip'+(p.reason?' warn':'');
+$('rule').textContent=p.reason?p.reason+'. El envase necesita '+p.w+' cm de ancho, '+p.d+' cm de fondo y '+p.h+' cm de alto.':m.mode==='sales'?(p.v>0?'Al vender '+p.v+' al día, un estante con '+p.cap+' cubriría '+num(p.cap/p.v,1)+' días. Cambia la venta para redistribuir los frentes.':'Sin ventas se conserva un solo frente. Se asigna el espacio sobrante al otro producto si tiene demanda y cabe.'):'El ancho se reparte de forma parecida entre los dos productos. La venta diaria no cambia esta distribución.';
+const more=r.all.filter(v=>v.reason);
+$('warningBox').hidden=!more.length;$('warning').textContent=more.length?'Revisa las medidas de '+more.map(x=>x.name+' ('+x.reason.toLowerCase()+')').join(', ')+'.':'';
+$('restock').innerHTML='<div class="sum"><small>Huecos por llenar</small><b>'+p.gap+'</b><small>Traer del depósito</small><b>'+p.move+'</b><small class="need">Faltan por cubrir</small><b class="need">'+p.need+'</b></div><div class="tip'+(p.extra||p.need?' warn':'')+'">'+(p.extra?'Reubica '+p.extra+' '+unit(p.extra)+' que exceden la capacidad propuesta.':p.reason?'No se propone reposición en este módulo.':p.need?'Tras mover '+p.move+' del depósito, quedarían '+p.need+' '+unit(p.need)+' por cubrir. Revisa existencias antes de pedir.':p.move?'Puedes completar la exhibición con '+p.move+' '+unit(p.move)+' del depósito.':'La exhibición de este producto está completa.')+'</div>';
+}
+function selectModule(i){active=i;update();if($('mapmodal').open)$('mapmodal').close()}
+function pick(i){store[active].active=i;update()}
+function getRows(){
+return store.map(m=>{const r=layout(m);return{m,r,rows:r.all.map(p=>[address(m,p),p.name,p.w+' × '+p.d+' × '+p.h,p.v,p.front,p.deep,p.cap,p.s,p.b,p.move,p.need,p.extra,p.reason||'Cabe'])}})
+}
+function guide(){
+const listing=getRows(),sum=k=>listing.reduce((s,x)=>s+x.r[k],0);
+const heads=['Ubicación','Producto','Envase (cm)','Venta/día','Frentes','Fondo','Caben','Exhibidas','Depósito','Mover','Faltan','Retirar','Estado'];
+$('listbody').innerHTML='<p class="sm"><strong>Simulación de tienda.</strong> '+sum('cap')+' unidades de capacidad. Traer '+sum('move')+' del depósito, revisar '+sum('need')+' faltantes y reubicar '+sum('extra')+' sobrantes.</p><p class="micro" style="margin-top:6px">N1 comienza abajo. P01 va a la izquierda. Medidas en orden de ancho, fondo y alto. Los movimientos son orientativos.</p><p class="mobile_only micro" style="margin-top:6px">Desliza la tabla hacia los lados para ver todas las cantidades.</p><div class="scroll"><table class="report"><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead>'+listing.map(({m,r,rows})=>'<tbody><tr class="group"><th colspan="13">'+code(m)+' '+names[m.id]+' · '+m.w+' × '+m.d+' × '+m.h+' cm · '+(m.mode==='sales'?'Por ventas':'Uniforme')+(m.ordered?' · Reordenado':'')+' · '+r.cap+' unidades · '+r.levels.map(l=>'N'+l.level+' libre '+l.left+' cm').join(' / ')+'</th></tr>'+rows.map(row=>'<tr>'+row.map((val,i)=>'<td class="'+(i===12&&val!=='Cabe'?'nb':'')+'">'+val+'</td>').join('')+'</tr>').join('')+'</tbody>').join('')+'</table></div><p class="micro">Cada fila describe un producto. Fondo indica las unidades de una fila en profundidad. La capacidad es teórica y debe verificarse en sitio. Demo con datos ficticios.</p>';
+$('listmodal').showModal();$('csv').onclick=()=>{
+const lines=[['Módulo','Ancho cm','Fondo cm','Alto libre cm','Modo','Orden por venta','Ancho libre del nivel cm',...heads]];
+for(const {m,r,rows} of listing)for(const [j,row] of rows.entries())lines.push([names[m.id],m.w,m.d,m.h,m.mode==='sales'?'Por ventas':'Uniforme',m.ordered?'Sí':'No',r.levels[Math.floor(j/2)].left,...row]);
+const csv='\ufeff'+lines.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='Montaje-demo.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+}
+for(const el of document.querySelectorAll('.field')){
+const k=el.dataset.field,n=el.dataset.name,max=+el.dataset.max,min=+(el.dataset.min||0);
+el.innerHTML='<label for="input-'+k+'">'+n+'</label><div class="steps"><button aria-label="Disminuir '+n.toLowerCase()+'">−</button><input id="input-'+k+'" type="number" inputmode="numeric" step="1" min="'+min+'" max="'+max+'" aria-label="'+n+'"><button aria-label="Aumentar '+n.toLowerCase()+'">+</button></div>';
+const buttons=el.querySelectorAll('button'),input=el.querySelector('input');
+function set(v){const m=store[active];m.items[m.active][k]=Math.max(min,Math.min(max,Math.round(+v)||0));update()}
+buttons[0].onclick=()=>set(+input.value-1);buttons[1].onclick=()=>set(+input.value+1);
+input.onchange=()=>set(input.value);input.addEventListener('keydown',e=>{if(e.key==='Enter')input.blur()});
+}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$('order').onclick=()=>{const m=store[active];m.ordered=!m.ordered;update()};
+$('module').onchange=e=>selectModule(+e.target.value);
+$('showPlan').onclick=()=>{$('mapBody').appendChild($('shop'));$('mapmodal').showModal()};
+$('mapmodal').onclose=()=>$('mapArea').appendChild($('shop'));
+$('reset').onclick=()=>$('resetmodal').showModal();
+$('confirm').onclick=()=>{store=createStore();active=0;update();$('resetmodal').close()};
+$('selected').onclick=()=>$('inspector').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'nearest'});
+$('openlist').onclick=guide;$('print').onclick=()=>window.print();
+for(const k of ['w','d','h'])$(k).oninput=e=>{store[active][k]=+e.target.value;update()};
+for(const k of ['uniform','sales'])$(k).onclick=()=>{store[active].mode=k;update()};
+function clicked(e){
+const el=e.target.closest('[data-item],[data-mod]');if(!el)return;
+const isItem=el.hasAttribute('data-item'),focus=el.matches(':focus-visible')||e.type==='keydown',parent=el.closest('#picker')?'picker':'front',id=isItem?+el.dataset.item:+el.dataset.mod;
+if(isItem)pick(id);else selectModule(id);
+if(focus){const next=isItem?$(parent).querySelector('[data-item="'+id+'"]'):$('plan').querySelector('[data-mod="'+id+'"]');if(next)next.focus({preventScroll:true})}
+}
+document.addEventListener('click',clicked);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('g[role=button]')){e.preventDefault();clicked(e)}});
+update();
+</script>
+</body>
+</html>
